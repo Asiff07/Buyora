@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import React, { createContext, useEffect } from "react";
 import { useState } from "react";
 import { toast } from "react-toastify";
@@ -120,6 +121,7 @@ const ShopContextProvider = (props) => {
     }
     useEffect(() => {
         getProductsData()
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
 
@@ -143,6 +145,7 @@ const ShopContextProvider = (props) => {
             setToken(localStorage.getItem('token'));
             getUserCart(localStorage.getItem('token'));
         }
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     },[])
 
     const value = {

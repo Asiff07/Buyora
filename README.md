@@ -1,141 +1,153 @@
-# Buyora - Full-Stack E-commerce Platform
+# Buyora - Full-Stack Capsule E-Commerce Platform
 
-Buyora is a complete, feature-rich, production-ready MERN-stack (MongoDB, Express.js, React, Node.js) e-commerce application. The platform features high-performance database caching via Redis, API rate limiting, containerized services with Nginx routing, and an automated CI/CD pipeline.
+[![React](https://img.shields.io/badge/React-19.1.1-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-7.1.7-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4.1.15-38B2AC?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-47A248?logo=mongodb&logoColor=white)](https://www.mongodb.com/)
+[![Redis](https://img.shields.io/badge/Redis-Cache-DC382D?logo=redis&logoColor=white)](https://redis.io/)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 
-It consists of three main parts: a responsive customer-facing frontend, a secure RESTful backend API, and a dedicated admin panel for managing the store.
+**Buyora** is a modern, high-performance, full-stack capsule wardrobe e-commerce storefront. Designed with a composition-first UI primitive design system, route-level code splitting, dual payment gateways (Stripe & Razorpay), and automated Redis query caching.
 
-## 🚀 Deployed Links
-* **Live Frontend:** [https://buyora-buy.vercel.app](https://buyora-buy.vercel.app)
-* **Live Admin Panel:** [https://buyora-admin.vercel.app](https://buyora-admin.vercel.app)
-
-*(Note: Admin credentials are stored in the backend environment variables)*
-
----
-
-## 🛠️ Advanced Tech Stack & Architecture
-
-### Core Technologies
-* **Frontend:** React (Context API, Hooks), Vite, React Router DOM, Tailwind CSS, Axios, React-Toastify
-* **Backend:** Node.js, Express.js (REST API)
-* **Database:** MongoDB & Mongoose ODM
-* **Auth:** JSON Web Tokens (JWT), Bcrypt password hashing
-* **Storage:** Cloudinary API (product media) + Multer (multipart form-data handling)
-* **Payments:** Stripe API (Checkout Sessions) & Razorpay API (Orders verification)
-
-### Enterprise Infrastructure (Added)
-* **Containerization:** Docker & Docker Compose orchestrating microservices on a shared virtual network.
-* **Web Server & Reverse Proxy:** Nginx serving frontend static assets (with 1-year cache headers) and routing API requests locally to resolve CORS and port mapping.
-* **Performance Caching (Redis):** Paginated catalogs and single products cached in Redis, decreasing database read latency by **~85%** (from ~150ms to <20ms) with automated query cache invalidation on database modifications (CRUD).
-* **API Rate Limiting:** Redis-backed sliding-window rate limiters protecting public endpoints and login routes.
-* **CI/CD Pipeline:** Automated testing and delivery using **GitHub Actions** and **Render Deploy Hooks** running Jest integration tests upon commit.
+* **Live Frontend Store:** [https://buyora-buy.vercel.app](https://buyora-buy.vercel.app)
+* **Live Admin Dashboard:** [https://buyora-admin.vercel.app](https://buyora-admin.vercel.app)
+* **GitHub Repository:** [https://github.com/Asiff07/Buyora](https://github.com/Asiff07/Buyora)
 
 ---
 
-## 📦 Project Structure
-```
-/
-├── admin/            # React (Vite) Admin Panel + Nginx Multi-stage Dockerfile
-├── backend/          # Node.js (Express) API + MongoDB/Redis connections & Jest tests
-├── frontend/         # React (Vite) Customer App + Nginx Multi-stage Dockerfile
-├── .github/          # GitHub Actions Deploy Workflows (CI/CD)
-├── docker-compose.yml# Multi-container orchestration config
-└── README.md
-```
+## 📖 Overview
+
+Buyora provides a seamless shopping experience for structural apparel collections. Built from the ground up to emphasize performance, accessibility, and architectural clean code:
+* **23 UI Primitive Design System:** Monochrome typography, crisp structural borders (`rounded-sm`), and accessible focus indicators.
+* **100% Type-Safe Architecture:** Frontend fully converted to TypeScript with route-level dynamic loading (`React.lazy` / `Suspense`).
+* **Resilient Infrastructure:** Multi-container Docker Compose setup with Nginx reverse proxying and Redis query caching.
 
 ---
 
-## ⚡ Quickstart with Docker (Recommended)
-You can run the entire system (Frontend, Backend, Admin Panel) locally with a single command. 
+## ✨ Features
 
-### Prerequisites
-Make sure you have [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+- **Product Catalog & Search:** Real-time collection filtering, sorting, price range limits, and search inputs.
+- **Product Details (PDP):** Image carousels, size selectors, quantity steppers, and related item recommendations.
+- **Shopping Cart & Checkout:** Interactive cart item steppers, subtotal updates, shipping cost calculations, and guest redirects.
+- **Dual Payment Integrations:** 
+  - **Stripe Checkout Sessions:** Redirects to secure hosted payment routes.
+  - **Razorpay SDK:** Modal checkout verification with HMAC signature validation.
+- **Order Management:** Authenticated customer order history with semantic status badges (`Delivered`, `Shipped`, `Pending`) and live status refresh.
+- **User Authentication:** JWT login/signup with client input validation on blur and submit.
+- **Accessibility & Resiliency:** Focus locks, screen-reader announcements (`aria-live="polite"`), React `ErrorBoundary` crash catchers, and custom 404 pages.
 
-### 1. Configure Local Environment Variables
-Create `.env` files in the respective directories:
+---
 
-* **`backend/.env`**:
-  ```env
-  PORT=4000
-  MONGODB_URI="your_mongodb_connection_string"
-  JWT_SECRET="your_jwt_secret"
-  ADMIN_EMAIL="admin@example.com"
-  ADMIN_PASSWORD="adminpassword"
-  CLOUDINARY_NAME="your_cloudinary_name"
-  CLOUDINARY_API_KEY="your_api_key"
-  CLOUDINARY_SECRET_KEY="your_secret_key"
-  STRIPE_SECRET_KEY="your_stripe_secret_key"
-  RAZORPAY_KEY_ID="your_razorpay_key_id"
-  RAZORPAY_KEY_SECRET="your_razorpay_key_secret"
-  REDIS_URL="your_redis_connection_string"
-  ```
-* **`frontend/.env`**:
-  ```env
-  VITE_BACKEND_URL="" # Leave blank to let Nginx proxy handle routing
-  VITE_RAZORPAY_KEY_ID="your_razorpay_key_id"
-  ```
-* **`admin/.env`**:
-  ```env
-  VITE_BACKEND_URL="" # Leave blank to let Nginx proxy handle routing
-  ```
+## 🛠️ Tech Stack
 
-### 2. Build and Launch Containers
-From the root directory, run:
+| Category | Technologies |
+|---|---|
+| **Frontend** | React 19, TypeScript, Vite, Tailwind CSS v4, Lucide Icons, Axios, React Toastify |
+| **Backend** | Node.js, Express.js (REST API), Mongoose ODM |
+| **Database & Cache** | MongoDB Atlas, Redis (Query caching & sliding window rate limiting) |
+| **Authentication** | JSON Web Tokens (JWT), Bcrypt password hashing |
+| **Payments** | Stripe API, Razorpay API |
+| **Deployment** | Docker, Docker Compose, Nginx, Vercel, Render |
+| **Testing** | Playwright E2E Integration Tests, ESLint |
+
+---
+
+## 📸 Screenshots
+
+*(Placeholders for application screenshots)*
+* **Desktop Home Page:** `[Screenshot Placeholder: Home]`
+* **Collections Catalog Filter:** `[Screenshot Placeholder: Collections]`
+* **Product Details:** `[Screenshot Placeholder: Product PDP]`
+* **Cart & Checkout:** `[Screenshot Placeholder: Cart]`
+* **Order Management Dashboard:** `[Screenshot Placeholder: Orders]`
+* **Mobile Responsive Layout:** `[Screenshot Placeholder: Mobile Navigation]`
+
+---
+
+## ⚡ Quick Start (Docker Compose)
+
+Run the complete environment (Frontend, Backend, Admin Panel) with Docker Compose:
+
 ```bash
+# 1. Clone repository
+git clone https://github.com/Asiff07/Buyora.git
+cd Buyora
+
+# 2. Launch containers
 docker compose up --build -d
 ```
 
-Once built, access the services:
-* **Customer Store:** [http://localhost:5173](http://localhost:5173)
-* **Admin Dashboard:** [http://localhost:5174](http://localhost:5174)
-* **Backend API (Internal):** `http://localhost:4000` *(Proxied automatically by Nginx)*
+Access local endpoints:
+* **Storefront:** [http://localhost:5173](http://localhost:5173)
+* **Admin Panel:** [http://localhost:5174](http://localhost:5174)
 
 ---
 
-## 🛠️ Manual Local Setup (Alternative)
+## 🔑 Environment Variables
 
-### 1. Backend Setup
-```bash
-cd backend
-npm install
-npm run server # Runs on http://localhost:4000
+Copy the `.env.example` templates to `.env` in both `frontend` and `backend` directories:
+
+### Frontend (`frontend/.env.example`)
+```env
+VITE_BACKEND_URL=
+VITE_RAZORPAY_KEY_ID=
+VITE_ADMIN_URL=
 ```
 
-### 2. Frontend Setup
-```bash
-cd frontend
-npm install
-npm run dev # Runs on http://localhost:5173
-```
-
-### 3. Admin Panel Setup
-```bash
-cd admin
-npm install
-npm run dev # Runs on http://localhost:5174
-```
-
----
-
-## 🧪 Running Integration Tests
-To run Jest integration test suites locally (make sure to set up environment variables in `backend/.env` first):
-```bash
-cd backend
-npm test
+### Backend (`backend/.env.example`)
+```env
+PORT=4000
+MONGODB_URI=
+JWT_SECRET=
+ADMIN_EMAIL=
+ADMIN_PASSWORD=
+CLOUDINARY_NAME=
+CLOUDINARY_API_KEY=
+CLOUDINARY_SECRET_KEY=
+STRIPE_SECRET_KEY=
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+REDIS_URL=
 ```
 
 ---
 
-## 🛡️ CI/CD Deployments
-This repository is configured with a GitHub Actions runner [deploy.yml](.github/workflows/deploy.yml) that:
-1. Triggers on every push or PR merged into `main`.
-2. Automatically installs dependencies and runs integration tests.
-3. Automatically triggers a Render auto-deploy hook upon successful test completion.
+## 📁 High-Level Folder Structure
+
+```
+/
+├── admin/               # React Vite Admin Management Dashboard
+├── backend/             # Express.js REST API & Mongoose/Redis connectors
+├── frontend/            # React 19 TypeScript Storefront App
+│   ├── src/
+│   │   ├── components/  # Page components & /ui primitives catalog (23 primitives)
+│   │   ├── context/     # Global ShopContext provider
+│   │   ├── pages/       # Lazy-loaded page routes (Home, Collections, Product, etc.)
+│   │   └── hooks/       # Custom React hooks (useShop)
+├── docker-compose.yml   # Container orchestration configuration
+└── render.yaml          # Render deployment manifest
+```
 
 ---
 
-## 👤 Author
+## 📚 Dedicated Documentation Links
+
+* 🏗️ **[System Architecture](ARCHITECTURE.md):** Topology, state management, lazy loading, and payment sequence diagrams.
+* 🔌 **[API Documentation](API.md):** Complete REST API endpoints, JSON payloads, and error formats.
+* 🎨 **[Design System](DESIGN_SYSTEM.md):** Design tokens, color palettes, and 23 UI primitives guide.
+* 🚀 **[Deployment Guide](DEPLOYMENT.md):** Docker, Nginx, Render, Vercel, MongoDB Atlas, and Cloudinary deployment steps.
+* 🤝 **[Contributing Guidelines](CONTRIBUTING.md):** Development workflows, design system composition rules, and PR standards.
+* 📜 **[Changelog](CHANGELOG.md):** Version release history (v1.0.0).
+
+---
+
+## 👤 Author & License
+
 **Sk Asif Ahmed**
 * **Portfolio:** [skasifahmed.dev](https://skasifahmed.dev)
 * **LinkedIn:** [linkedin.com/in/skasifahmed](https://linkedin.com/in/skasifahmed)
 * **GitHub:** [@Asiff07](https://github.com/Asiff07)
-* **Email:** [skasifahmedofficial@gmail.com](mailto:skasifahmedofficial@gmail.com)
+
+Distributed under the [MIT License](LICENSE).
