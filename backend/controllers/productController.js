@@ -5,6 +5,9 @@ import redisClient from '../config/redis.js';
 
 export const LIST_VERSION_KEY = 'products:list:version';
 const PRODUCT_CACHE_TTL_SECONDS = 600;
+
+export const isCacheEnabled = () => (process.env.CACHE_ENABLED ?? '').trim().toLowerCase() !== 'false';
+
 const ALLOWED_UPDATE_FIELDS = new Set([
     'name',
     'description',
@@ -138,23 +141,26 @@ const listProducts = async (req, res) => {
         if (limit < 1 || limit > 50) limit = 10; // prevent abuse
 
         const skip = (page - 1) * limit;
-
-        const version = await getListVersion();
-        const cacheKey = `products:v${version}:${page}:${limit}`;
+        const cacheEnabled = isCacheEnabled();
 
         // ---- 2. Check Redis cache ----
-        let cachedData = null;
-        try {
-            cachedData = await redisClient.get(cacheKey);
-        } catch (err) {
-            console.error("Redis cache read error in listProducts:", err);
-        }
-        if (cachedData) {
-            return res.json({
-                success: true,
-                ...JSON.parse(cachedData),
-                source: "redis"
-            });
+        let cacheKey = null;
+        if (cacheEnabled) {
+            const version = await getListVersion();
+            cacheKey = `products:v${version}:${page}:${limit}`;
+            let cachedData = null;
+            try {
+                cachedData = await redisClient.get(cacheKey);
+            } catch (err) {
+                console.error("Redis cache read error in listProducts:", err);
+            }
+            if (cachedData) {
+                return res.json({
+                    success: true,
+                    ...JSON.parse(cachedData),
+                    source: "redis"
+                });
+            }
         }
 
         // ---- 3. Fetch from DB ----
@@ -177,10 +183,12 @@ const listProducts = async (req, res) => {
         };
 
         // ---- 4. Store in Redis ----
-        try {
-            await redisClient.setEx(cacheKey, PRODUCT_CACHE_TTL_SECONDS, JSON.stringify(responseData));
-        } catch (err) {
-            console.error("Redis cache write error in listProducts:", err);
+        if (cacheEnabled && cacheKey) {
+            try {
+                await redisClient.setEx(cacheKey, PRODUCT_CACHE_TTL_SECONDS, JSON.stringify(responseData));
+            } catch (err) {
+                console.error("Redis cache write error in listProducts:", err);
+            }
         }
 
         // ---- 5. Send response ----
@@ -264,20 +272,23 @@ const removeProduct = async (req, res) => {
 const singleProduct = async (req, res) => {
   try {
     const { id } = req.params;
+    const cacheEnabled = isCacheEnabled();
     const cacheKey = `product:${id}`;
 
-    let cachedData = null;
-    try {
-        cachedData = await redisClient.get(cacheKey);
-    } catch (err) {
-        console.error("Redis cache read error in singleProduct:", err);
-    }
-    if (cachedData) {
-      return res.json({
-        success: true,
-        product: JSON.parse(cachedData),
-        source: 'redis'
-      });
+    if (cacheEnabled) {
+        let cachedData = null;
+        try {
+            cachedData = await redisClient.get(cacheKey);
+        } catch (err) {
+            console.error("Redis cache read error in singleProduct:", err);
+        }
+        if (cachedData) {
+          return res.json({
+            success: true,
+            product: JSON.parse(cachedData),
+            source: 'redis'
+          });
+        }
     }
 
     const product = await productModel.findById(id).lean();
@@ -285,10 +296,12 @@ const singleProduct = async (req, res) => {
       return res.status(404).json({ success: false, msg: 'Product Not Found' });
     }
 
-    try {
-        await redisClient.setEx(cacheKey, PRODUCT_CACHE_TTL_SECONDS, JSON.stringify(product));
-    } catch (err) {
-        console.error("Redis cache write error in singleProduct:", err);
+    if (cacheEnabled) {
+        try {
+            await redisClient.setEx(cacheKey, PRODUCT_CACHE_TTL_SECONDS, JSON.stringify(product));
+        } catch (err) {
+            console.error("Redis cache write error in singleProduct:", err);
+        }
     }
     res.json({ success: true, product, source: 'mongodb' });
 

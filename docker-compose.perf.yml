@@ -1,0 +1,124 @@
+services:
+  mongo-perf:
+    image: mongo:7
+    command: ["mongod", "--bind_ip_all", "--quiet"]
+    volumes:
+      - mongo_perf_data:/data/db
+    cpus: "1.5"
+    mem_limit: 1536m
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      start_period: 30s
+      start_interval: 2s
+      interval: 1h
+      timeout: 5s
+      retries: 12
+    networks:
+      - perf_net
+
+  redis-perf:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    cpus: "0.5"
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - perf_net
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      NODE_ENV: test
+      PORT: "4000"
+      MONGODB_URI: mongodb://mongo-perf:27017
+      REDIS_URL: redis://redis-perf:6379
+      JWT_SECRET: perf-local-jwt-secret-not-for-prod
+      ADMIN_EMAIL: perf-admin@buyora.local
+      ADMIN_PASSWORD: PerfAdminPassword!123
+      CLOUDINARY_NAME: dummy-perf
+      CLOUDINARY_API_KEY: dummy-perf
+      CLOUDINARY_SECRET_KEY: dummy-perf
+      STRIPE_SECRET_KEY: sk_test_dummy_perf_only
+      RAZORPAY_KEY_ID: rzp_test_dummy_perf_only
+      RAZORPAY_KEY_SECRET: dummy_perf_only
+      CACHE_ENABLED: "${CACHE_ENABLED:-true}"
+      RATE_LIMIT_BYPASS: "${RATE_LIMIT_BYPASS:-true}"
+    depends_on:
+      mongo-perf:
+        condition: service_healthy
+      redis-perf:
+        condition: service_healthy
+    cpus: "1.0"
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:4000/"]
+      start_period: 30s
+      start_interval: 2s
+      interval: 1h
+      timeout: 5s
+      retries: 12
+    networks:
+      - perf_net
+
+  nginx-perf:
+    image: nginx:alpine
+    volumes:
+      - ./perf/nginx.perf.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    cpus: "0.5"
+    mem_limit: 128m
+    networks:
+      - perf_net
+
+  seed:
+    build:
+      context: ./backend
+    working_dir: /app
+    command: ["node", "/app/perf/seed.js"]
+    environment:
+      NODE_ENV: test
+      MONGODB_URI: mongodb://mongo-perf:27017
+    volumes:
+      - ./perf:/app/perf
+    depends_on:
+      mongo-perf:
+        condition: service_healthy
+    cpus: "1.0"
+    mem_limit: 512m
+    profiles:
+      - tools
+    networks:
+      - perf_net
+
+  k6:
+    image: grafana/k6:2.4.0
+    environment:
+      BASE_URL: http://nginx-perf
+      ADMIN_EMAIL: perf-admin@buyora.local
+      ADMIN_PASSWORD: PerfAdminPassword!123
+    volumes:
+      - ./perf:/perf
+    depends_on:
+      - nginx-perf
+    cpus: "2.0"
+    mem_limit: 1024m
+    profiles:
+      - loadtest
+    networks:
+      - perf_net
+
+volumes:
+  mongo_perf_data:
+
+networks:
+  perf_net:
+    driver: bridge
