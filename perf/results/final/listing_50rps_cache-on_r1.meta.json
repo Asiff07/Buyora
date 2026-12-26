@@ -1,0 +1,105 @@
+{
+    "runId":  "listing_50rps_cache-on_r1",
+    "scenario":  "listing",
+    "hotOnly":  false,
+    "cacheEnabled":  true,
+    "targetRps":  50,
+    "repeat":  1,
+    "warmupSec":  30,
+    "measuredSec":  120,
+    "measuredStarted":  true,
+    "k6ExitCode":  0,
+    "capturedAt":  "2026-12-25T16:57:28.5857033Z",
+    "windowElapsedSec":  122.254,
+    "redisDelta":  {
+                       "keyspaceHits":  5450,
+                       "keyspaceMisses":  6438,
+                       "hitRatio":  0.4584,
+                       "totalCommands":  12407
+                   },
+    "mongoDelta":  {
+                       "insert":  0,
+                       "query":  488,
+                       "update":  107,
+                       "delete":  5,
+                       "getmore":  0,
+                       "command":  517
+                   },
+    "containers":  {
+                       "mongo-perf":  {
+                                          "cgroup":  {
+                                                         "elapsedSec":  122.254,
+                                                         "deltaUsageUsec":  7238988,
+                                                         "avgCoresUsed":  0.0592,
+                                                         "deltaNrPeriods":  973,
+                                                         "deltaNrThrottled":  0,
+                                                         "throttlePct":  0,
+                                                         "throttledSec":  0
+                                                     },
+                                          "dockerStatsCount":  33,
+                                          "avgCpuPct":  5.56,
+                                          "maxCpuPct":  12.65,
+                                          "maxMemMiB":  239.2
+                                      },
+                       "redis-perf":  {
+                                          "cgroup":  {
+                                                         "elapsedSec":  122.254,
+                                                         "deltaUsageUsec":  3355739,
+                                                         "avgCoresUsed":  0.0274,
+                                                         "deltaNrPeriods":  1222,
+                                                         "deltaNrThrottled":  0,
+                                                         "throttlePct":  0,
+                                                         "throttledSec":  0
+                                                     },
+                                          "dockerStatsCount":  33,
+                                          "avgCpuPct":  2.45,
+                                          "maxCpuPct":  6.09,
+                                          "maxMemMiB":  15.96
+                                      },
+                       "backend":  {
+                                       "cgroup":  {
+                                                      "elapsedSec":  122.254,
+                                                      "deltaUsageUsec":  15087004,
+                                                      "avgCoresUsed":  0.1234,
+                                                      "deltaNrPeriods":  1210,
+                                                      "deltaNrThrottled":  1,
+                                                      "throttlePct":  0.083,
+                                                      "throttledSec":  0.0443
+                                                  },
+                                       "dockerStatsCount":  33,
+                                       "avgCpuPct":  12.13,
+                                       "maxCpuPct":  18.29,
+                                       "maxMemMiB":  55.27
+                                   },
+                       "nginx-perf":  {
+                                          "cgroup":  {
+                                                         "elapsedSec":  122.254,
+                                                         "deltaUsageUsec":  3326197,
+                                                         "avgCoresUsed":  0.0272,
+                                                         "deltaNrPeriods":  1198,
+                                                         "deltaNrThrottled":  0,
+                                                         "throttlePct":  0,
+                                                         "throttledSec":  0
+                                                     },
+                                          "dockerStatsCount":  33,
+                                          "avgCpuPct":  2.72,
+                                          "maxCpuPct":  3.2,
+                                          "maxMemMiB":  9.77
+                                      },
+                       "k6":  {
+                                  "cgroup":  {
+                                                 "elapsedSec":  122.254,
+                                                 "deltaUsageUsec":  14725728,
+                                                 "avgCoresUsed":  0.1205,
+                                                 "deltaNrPeriods":  1195,
+                                                 "deltaNrThrottled":  0,
+                                                 "throttlePct":  0,
+                                                 "throttledSec":  0
+                                             },
+                                  "dockerStatsCount":  33,
+                                  "avgCpuPct":  12.18,
+                                  "maxCpuPct":  18.81,
+                                  "maxMemMiB":  113
+                              }
+                   }
+}

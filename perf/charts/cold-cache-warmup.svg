@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;border-radius:10px;">
+<text x="60" y="28" fill="#f8fafc" font-size="16" font-weight="600">Cold-Cache Warm-Up Curve (50 RPS, FLUSHALL, No Pre-Warm)</text>
+<text x="60" y="45" fill="#94a3b8" font-size="11">Median app-level hit ratio per 5 s bucket across 3 runs (CACHE_ENABLED=true)</text>
+<line x1="60" y1="304" x2="728" y2="304" stroke="#1e293b"/>
+<text x="50" y="308" fill="#94a3b8" font-size="11" text-anchor="end">0%</text>
+<line x1="60" y1="254.4" x2="728" y2="254.4" stroke="#1e293b"/>
+<text x="50" y="258.4" fill="#94a3b8" font-size="11" text-anchor="end">20%</text>
+<line x1="60" y1="204.8" x2="728" y2="204.8" stroke="#1e293b"/>
+<text x="50" y="208.8" fill="#94a3b8" font-size="11" text-anchor="end">40%</text>
+<line x1="60" y1="155.20000000000002" x2="728" y2="155.20000000000002" stroke="#1e293b"/>
+<text x="50" y="159.20000000000002" fill="#94a3b8" font-size="11" text-anchor="end">60%</text>
+<line x1="60" y1="105.6" x2="728" y2="105.6" stroke="#1e293b"/>
+<text x="50" y="109.6" fill="#94a3b8" font-size="11" text-anchor="end">80%</text>
+<line x1="60" y1="56" x2="728" y2="56" stroke="#1e293b"/>
+<text x="50" y="60" fill="#94a3b8" font-size="11" text-anchor="end">100%</text>
+<text x="60" y="324" fill="#94a3b8" font-size="11" text-anchor="middle">5s</text>
+<text x="120.72727272727272" y="324" fill="#94a3b8" font-size="11" text-anchor="middle">10s</text>
+<text x="181.45454545454544" y="324" fill="#94a3b8" font-size="11" text-anchor="middle">15s</text>
+<text x="242.18181818181816" y="324" fill="#94a3b8" font-size="11" text-anchor="middle">20s</text>
+<text x="302.9090909090909" y="324" fill="#94a3b8" font-size="11" text-anchor="middle">25s</text>
+<text x="363.6363636363636" y="324" fill="#94a3b8" font-size="11" text-anchor="middle">30s</text>
+<text x="424.3636363636363" y="324" fill="#94a3b8" font-size="11" text-anchor="middle">35s</text>
+<text x="485.09090909090907" y="324" fill="#94a3b8" font-size="11" text-anchor="middle">40s</text>
+<text x="545.8181818181818" y="324" fill="#94a3b8" font-size="11" text-anchor="middle">45s</text>
+<text x="606.5454545454546" y="324" fill="#94a3b8" font-size="11" text-anchor="middle">50s</text>
+<text x="667.2727272727273" y="324" fill="#94a3b8" font-size="11" text-anchor="middle">55s</text>
+<text x="728" y="324" fill="#94a3b8" font-size="11" text-anchor="middle">60s</text>
+<path d="M 60.0 298.0 L 120.7 274.4 L 181.5 247.7 L 242.2 241.5 L 302.9 235.6 L 363.6 216.7 L 424.4 204.8 L 485.1 192.9 L 545.8 192.9 L 606.5 174.0 L 667.3 176.0 L 728.0 166.1" fill="none" stroke="#38bdf8" stroke-width="2.6"/>
+<circle cx="60.0" cy="298.0" r="3.5" fill="#38bdf8"/>
+<circle cx="120.7" cy="274.4" r="3.5" fill="#38bdf8"/>
+<circle cx="181.5" cy="247.7" r="3.5" fill="#38bdf8"/>
+<circle cx="242.2" cy="241.5" r="3.5" fill="#38bdf8"/>
+<circle cx="302.9" cy="235.6" r="3.5" fill="#38bdf8"/>
+<circle cx="363.6" cy="216.7" r="3.5" fill="#38bdf8"/>
+<circle cx="424.4" cy="204.8" r="3.5" fill="#38bdf8"/>
+<circle cx="485.1" cy="192.9" r="3.5" fill="#38bdf8"/>
+<circle cx="545.8" cy="192.9" r="3.5" fill="#38bdf8"/>
+<circle cx="606.5" cy="174.0" r="3.5" fill="#38bdf8"/>
+<circle cx="667.3" cy="176.0" r="3.5" fill="#38bdf8"/>
+<circle cx="728.0" cy="166.1" r="3.5" fill="#38bdf8"/>
+<path d="M 60.0 113.5 L 120.7 93.7 L 181.5 95.5 L 242.2 91.6 L 302.9 99.6 L 363.6 89.7 L 424.4 89.7 L 485.1 87.7 L 545.8 90.7 L 606.5 87.7 L 667.3 84.8 L 728.0 82.8" fill="none" stroke="#22c55e" stroke-width="2.6"/>
+<circle cx="60.0" cy="113.5" r="3.5" fill="#22c55e"/>
+<circle cx="120.7" cy="93.7" r="3.5" fill="#22c55e"/>
+<circle cx="181.5" cy="95.5" r="3.5" fill="#22c55e"/>
+<circle cx="242.2" cy="91.6" r="3.5" fill="#22c55e"/>
+<circle cx="302.9" cy="99.6" r="3.5" fill="#22c55e"/>
+<circle cx="363.6" cy="89.7" r="3.5" fill="#22c55e"/>
+<circle cx="424.4" cy="89.7" r="3.5" fill="#22c55e"/>
+<circle cx="485.1" cy="87.7" r="3.5" fill="#22c55e"/>
+<circle cx="545.8" cy="90.7" r="3.5" fill="#22c55e"/>
+<circle cx="606.5" cy="87.7" r="3.5" fill="#22c55e"/>
+<circle cx="667.3" cy="84.8" r="3.5" fill="#22c55e"/>
+<circle cx="728.0" cy="82.8" r="3.5" fill="#22c55e"/>
+<line x1="60" y1="56" x2="60" y2="304" stroke="#475569"/>
+<line x1="60" y1="304" x2="728" y2="304" stroke="#475569"/>
+<text x="394" y="348" fill="#cbd5e1" font-size="12" text-anchor="middle">Elapsed Time Since FLUSHALL</text>
+<text transform="translate(18 180) rotate(-90)" fill="#cbd5e1" font-size="12" text-anchor="middle">App Hit Ratio (%)</text>
+<line x1="60" y1="330" x2="78" y2="330" stroke="#22c55e" stroke-width="2.6"/><text x="84" y="334" fill="#e2e8f0" font-size="11">listing (20 hot pages)</text>
+<line x1="245" y1="330" x2="263" y2="330" stroke="#38bdf8" stroke-width="2.6"/><text x="269" y="334" fill="#e2e8f0" font-size="11">detail (2,000 hot IDs)</text>
+</svg>

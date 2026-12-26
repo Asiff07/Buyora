@@ -110,7 +110,7 @@ services:
     depends_on:
       - nginx-perf
     cpus: "2.0"
-    mem_limit: 1024m
+    mem_limit: 1536m
     profiles:
       - loadtest
     networks:
