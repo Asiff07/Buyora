@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#0f172a;border-radius:10px;">
+<text x="68" y="28" fill="#f8fafc" font-size="16" font-weight="600">listing Cache OFF — countDocuments() vs estimatedDocumentCount()</text>
+<text x="68" y="46" fill="#94a3b8" font-size="11">Before (10,000-doc COLLSCAN) vs After (RECORD_STORE_FAST_COUNT), median of 3 runs</text>
+<line x1="68" y1="324" x2="728" y2="324" stroke="#1e293b"/>
+<text x="58" y="328" fill="#94a3b8" font-size="11" text-anchor="end">1</text>
+<line x1="68" y1="257.5" x2="728" y2="257.5" stroke="#1e293b"/>
+<text x="58" y="261.5" fill="#94a3b8" font-size="11" text-anchor="end">10</text>
+<line x1="68" y1="191" x2="728" y2="191" stroke="#1e293b"/>
+<text x="58" y="195" fill="#94a3b8" font-size="11" text-anchor="end">100</text>
+<line x1="68" y1="124.5" x2="728" y2="124.5" stroke="#1e293b"/>
+<text x="58" y="128.5" fill="#94a3b8" font-size="11" text-anchor="end">1000</text>
+<line x1="68" y1="58" x2="728" y2="58" stroke="#1e293b"/>
+<text x="58" y="62" fill="#94a3b8" font-size="11" text-anchor="end">10000</text>
+<line x1="68" y1="58" x2="68" y2="324" stroke="#1e293b" stroke-dasharray="3,4"/>
+<text x="68" y="344" fill="#94a3b8" font-size="11" text-anchor="middle">50</text>
+<line x1="233" y1="58" x2="233" y2="324" stroke="#1e293b" stroke-dasharray="3,4"/>
+<text x="233" y="344" fill="#94a3b8" font-size="11" text-anchor="middle">100</text>
+<line x1="728" y1="58" x2="728" y2="324" stroke="#1e293b" stroke-dasharray="3,4"/>
+<text x="728" y="344" fill="#94a3b8" font-size="11" text-anchor="middle">250</text>
+<line x1="68" y1="58" x2="68" y2="324" stroke="#475569"/>
+<line x1="68" y1="324" x2="728" y2="324" stroke="#475569"/>
+<text x="398" y="368" fill="#cbd5e1" font-size="12" text-anchor="middle">Target RPS</text>
+<text transform="translate(18 191) rotate(-90)" fill="#cbd5e1" font-size="12" text-anchor="middle">Latency (ms) (log)</text>
+<path d="M 68.0 255.2 L 233.0 254.8 L 728.0 91.8" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+<circle cx="68.0" cy="255.2" r="4" fill="#ef4444" stroke="#0f172a" stroke-width="1"/>
+<circle cx="233.0" cy="254.8" r="4" fill="#ef4444" stroke="#0f172a" stroke-width="1"/>
+<rect x="723.5" y="87.3" width="9" height="9" fill="#ef4444" stroke="#f8fafc" stroke-width="1.2"/>
+<path d="M 68.0 251.7 L 233.0 176.8 L 728.0 86.8" fill="none" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6,4"/>
+<circle cx="68.0" cy="251.7" r="4" fill="#f97316" stroke="#0f172a" stroke-width="1"/>
+<circle cx="233.0" cy="176.8" r="4" fill="#f97316" stroke="#0f172a" stroke-width="1"/>
+<rect x="723.5" y="82.3" width="9" height="9" fill="#f97316" stroke="#f8fafc" stroke-width="1.2"/>
+<path d="M 68.0 281.0 L 233.0 284.7 L 728.0 148.0" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+<circle cx="68.0" cy="281.0" r="4" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<circle cx="233.0" cy="284.7" r="4" fill="#38bdf8" stroke="#0f172a" stroke-width="1"/>
+<rect x="723.5" y="143.5" width="9" height="9" fill="#38bdf8" stroke="#f8fafc" stroke-width="1.2"/>
+<path d="M 68.0 257.7 L 233.0 261.6 L 728.0 78.0" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="6,4"/>
+<circle cx="68.0" cy="257.7" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<circle cx="233.0" cy="261.6" r="4" fill="#22c55e" stroke="#0f172a" stroke-width="1"/>
+<rect x="723.5" y="73.5" width="9" height="9" fill="#22c55e" stroke="#f8fafc" stroke-width="1.2"/>
+<line x1="68" y1="346" x2="86" y2="346" stroke="#ef4444" stroke-width="2.5"/>
+<text x="92" y="350" fill="#e2e8f0" font-size="11">Before p50 (COLLSCAN)</text>
+<line x1="248.79999999999998" y1="346" x2="266.79999999999995" y2="346" stroke="#f97316" stroke-width="2.5" stroke-dasharray="6,4"/>
+<text x="272.79999999999995" y="350" fill="#e2e8f0" font-size="11">Before p95 (COLLSCAN)</text>
+<line x1="429.59999999999997" y1="346" x2="447.59999999999997" y2="346" stroke="#38bdf8" stroke-width="2.5"/>
+<text x="453.59999999999997" y="350" fill="#e2e8f0" font-size="11">After p50 (FAST_COUNT)</text>
+<line x1="617.1999999999999" y1="346" x2="635.1999999999999" y2="346" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="6,4"/>
+<text x="641.1999999999999" y="350" fill="#e2e8f0" font-size="11">After p95 (FAST_COUNT)</text>
+<text x="728" y="46" fill="#94a3b8" font-size="10" text-anchor="end">● OK   ■ SATURATED (&gt;1% dropped or &gt;1% errors)</text>
+</svg>
