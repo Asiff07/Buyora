@@ -59,7 +59,10 @@ MockProductModel.find = jest.fn(() => ({
         })),
     })),
 }));
-MockProductModel.countDocuments = jest.fn(async () => 1);
+MockProductModel.countDocuments = jest.fn(async () => {
+    throw new Error('countDocuments() must not be used for unfiltered listing; use estimatedDocumentCount()');
+});
+MockProductModel.estimatedDocumentCount = jest.fn(async () => 1);
 MockProductModel.findById = jest.fn(() => makeLeanResult(sampleProduct));
 MockProductModel.findByIdAndUpdate = jest.fn((_id, update) =>
     makeLeanResult({ ...sampleProduct, ...update.$set })

@@ -172,7 +172,7 @@ const listProducts = async (req, res) => {
                 .limit(limit)
                 .lean(),
 
-            productModel.countDocuments()
+            productModel.estimatedDocumentCount()
         ]);
 
         const responseData = {

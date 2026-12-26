@@ -69,7 +69,10 @@ MockProductModel.find = jest.fn(() => ({
         })),
     })),
 }));
-MockProductModel.countDocuments = jest.fn(async () => mockProducts.size);
+MockProductModel.countDocuments = jest.fn(async () => {
+    throw new Error('countDocuments() must not be used for unfiltered listing; use estimatedDocumentCount()');
+});
+MockProductModel.estimatedDocumentCount = jest.fn(async () => mockProducts.size);
 MockProductModel.findById = jest.fn((id) => makeLeanResult(mockProducts.get(id) || null));
 MockProductModel.findByIdAndUpdate = jest.fn((id, update) => {
     const existing = mockProducts.get(id);
@@ -183,6 +186,8 @@ describe('Product update endpoint & versioned cache invalidation', () => {
         const list1 = await request(app).get('/api/product/list?page=1&limit=10');
         expect(list1.body.source).toBe('mongodb');
         expect(store.has('products:v0:1:10')).toBe(true);
+        expect(MockProductModel.estimatedDocumentCount).toHaveBeenCalledTimes(1);
+        expect(MockProductModel.countDocuments).not.toHaveBeenCalled();
 
         const list2 = await request(app).get('/api/product/list?page=1&limit=10');
         expect(list2.body.source).toBe('redis');
