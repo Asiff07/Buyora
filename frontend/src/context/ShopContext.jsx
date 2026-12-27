@@ -16,11 +16,14 @@ const ShopContextProvider = (props) => {
     const [cartItems, setCartItems] = useState({});
     const [products, setProducts] = useState([]);
     const [extraProductsById, setExtraProductsById] = useState({});
+    const [missingProductIds, setMissingProductIds] = useState({});
+    const [productErrors, setProductErrors] = useState({});
     const [productsLoaded, setProductsLoaded] = useState(false);
     const [cartReady, setCartReady] = useState(() => !localStorage.getItem('token'));
     const [token, setToken] = useState('');
     const inFlightProductFetches = useRef(new Map());
-    const failedProductIds = useRef(new Set());
+    const missingProductIdsRef = useRef({});
+    const productErrorsRef = useRef({});
 
     const productsById = useMemo(() => {
         const map = { ...extraProductsById };
@@ -40,13 +43,48 @@ const ShopContextProvider = (props) => {
         [productsById]
     );
 
+    const setProductError = useCallback((productId, message) => {
+        productErrorsRef.current = { ...productErrorsRef.current, [productId]: message };
+        setProductErrors(productErrorsRef.current);
+    }, []);
+
+    const clearProductError = useCallback((productId) => {
+        if (!productErrorsRef.current[productId]) return;
+        const next = { ...productErrorsRef.current };
+        delete next[productId];
+        productErrorsRef.current = next;
+        setProductErrors(next);
+    }, []);
+
+    const markProductMissing = useCallback((productId) => {
+        clearProductError(productId);
+        if (missingProductIdsRef.current[productId]) return;
+        missingProductIdsRef.current = { ...missingProductIdsRef.current, [productId]: true };
+        setMissingProductIds(missingProductIdsRef.current);
+    }, [clearProductError]);
+
+    const getTemporaryErrorMessage = (error) => {
+        const status = error?.response?.status;
+        if (error?.code === 'ECONNABORTED' || /timeout/i.test(error?.message || '')) {
+            return 'Request timed out while loading this item. Please retry.';
+        }
+        if (status === 429) {
+            return 'Too many requests while loading this item. Please wait a moment and retry.';
+        }
+        if (status >= 500) {
+            return 'Server error while loading this item. Please retry.';
+        }
+        return 'Unable to load this item right now. Please check your connection and retry.';
+    };
+
     const fetchProductById = useCallback(
         async (productId) => {
             if (!productId) return null;
             if (productsByIdRef.current[productId]) {
+                clearProductError(productId);
                 return productsByIdRef.current[productId];
             }
-            if (failedProductIds.current.has(productId)) {
+            if (missingProductIdsRef.current[productId]) {
                 return null;
             }
             const existing = inFlightProductFetches.current.get(productId);
@@ -55,7 +93,7 @@ const ShopContextProvider = (props) => {
             }
 
             const request = axios
-                .get(`${backendUrl}/api/product/${productId}`)
+                .get(`${backendUrl}/api/product/${productId}`, { timeout: 10000 })
                 .then((response) => {
                     if (response.data?.success && response.data.product) {
                         const fetched = response.data.product;
@@ -63,19 +101,24 @@ const ShopContextProvider = (props) => {
                             ...productsByIdRef.current,
                             [fetched._id]: fetched,
                         };
+                        clearProductError(productId);
+                        clearProductError(fetched._id);
                         setExtraProductsById((prev) =>
                             prev[fetched._id] ? prev : { ...prev, [fetched._id]: fetched }
                         );
                         return fetched;
                     }
-                    failedProductIds.current.add(productId);
+                    // Non-404 unexpected payload: treat as temporary so user can retry
+                    setProductError(productId, 'Unable to load this item right now. Please retry.');
                     return null;
                 })
                 .catch((error) => {
-                    if (error?.response?.status === 404 || error?.response?.status === 400) {
-                        failedProductIds.current.add(productId);
+                    // Only HTTP 404 confirms the product no longer exists
+                    if (error?.response?.status === 404) {
+                        markProductMissing(productId);
                     } else {
                         console.log("Error fetching product by id:", error);
+                        setProductError(productId, getTemporaryErrorMessage(error));
                     }
                     return null;
                 })
@@ -86,19 +129,43 @@ const ShopContextProvider = (props) => {
             inFlightProductFetches.current.set(productId, request);
             return request;
         },
-        [backendUrl]
+        [backendUrl, clearProductError, markProductMissing, setProductError]
     );
 
     const fetchProductsByIds = useCallback(
-        async (productIds) => {
+        async (productIds, { skipErrored = false } = {}) => {
             const uniqueIds = [...new Set(productIds.filter(Boolean))];
             const missingIds = uniqueIds.filter(
-                (id) => !productsByIdRef.current[id] && !failedProductIds.current.has(id)
+                (id) =>
+                    !productsByIdRef.current[id] &&
+                    !missingProductIdsRef.current[id] &&
+                    (!skipErrored || !productErrorsRef.current[id])
             );
             if (missingIds.length === 0) return;
             await Promise.all(missingIds.map((id) => fetchProductById(id)));
         },
         [fetchProductById]
+    );
+
+    const retryProductsByIds = useCallback(
+        async (productIds) => {
+            const uniqueIds = [...new Set(productIds.filter(Boolean))];
+            if (uniqueIds.length === 0) return;
+            const nextErrors = { ...productErrorsRef.current };
+            let changed = false;
+            for (const id of uniqueIds) {
+                if (nextErrors[id]) {
+                    delete nextErrors[id];
+                    changed = true;
+                }
+            }
+            if (changed) {
+                productErrorsRef.current = nextErrors;
+                setProductErrors(nextErrors);
+            }
+            await fetchProductsByIds(uniqueIds, { skipErrored: false });
+        },
+        [fetchProductsByIds]
     );
 
     const addToCart = async (itemId, size) => {
@@ -219,7 +286,7 @@ const ShopContextProvider = (props) => {
             }
         }
         if (activeIds.length > 0) {
-            fetchProductsByIds(activeIds);
+            fetchProductsByIds(activeIds, { skipErrored: true });
         }
     }, [cartItems, productsLoaded, cartReady, fetchProductsByIds]);
 
@@ -250,8 +317,8 @@ const ShopContextProvider = (props) => {
     },[])
 
     const value = {
-        products, productsById, productsLoaded, cartReady,
-        getProductById, fetchProductById, fetchProductsByIds,
+        products, productsById, missingProductIds, productErrors, productsLoaded, cartReady,
+        getProductById, fetchProductById, fetchProductsByIds, retryProductsByIds,
         currency, delivery_fee,
         search, setSearch,
         showSearch, setShowSearch,

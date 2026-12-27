@@ -1,7 +1,7 @@
-import React, { useState, useRef, useCallback, useMemo } from 'react';
+import React, { useState, useRef, useCallback, useMemo, useEffect } from 'react';
 import axios from 'axios';
 import { toast } from 'react-toastify';
-import { Truck, CheckCircle, Lock } from 'lucide-react';
+import { Truck, CheckCircle, Lock, AlertTriangle, RefreshCw } from 'lucide-react';
 import { assets } from '../assets/assets';
 import { useShop } from '../hooks/useShop';
 import CartTotal from '../components/CartTotal';
@@ -161,14 +161,22 @@ export default function PlaceOrder() {
     token,
     cartItems,
     setCartItems,
+    cartReady,
+    productsLoaded,
+    productsById,
+    missingProductIds,
+    productErrors,
+    fetchProductsByIds,
+    retryProductsByIds,
+    updateQuantity,
     getCartAmount,
     delivery_fee,
-    getProductById,
     currency,
   } = useShop();
 
   const [method, setMethod] = useState<PaymentMethod>('cod');
   const [submitting, setSubmitting] = useState(false);
+  const [retrying, setRetrying] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const liveRef = useRef<HTMLDivElement>(null);
 
@@ -196,6 +204,59 @@ export default function PlaceOrder() {
     }
     return lines;
   }, [cartItems]);
+
+  const cartIdsKey = useMemo(
+    () => [...new Set(cartLines.map((line) => line.productId))].sort().join(','),
+    [cartLines],
+  );
+  const uniqueCartIds = useMemo(
+    () => (cartIdsKey ? cartIdsKey.split(',') : []),
+    [cartIdsKey],
+  );
+
+  // Hydrate missing cart items when /place-order is opened directly.
+  // Keyed on cartIdsKey (not productErrors) so temporary failures do not loop.
+  useEffect(() => {
+    if (!productsLoaded || !cartReady) return;
+    const missingIds = uniqueCartIds.filter(
+      (id) => !productsById[id] && !missingProductIds[id],
+    );
+    if (missingIds.length === 0) return;
+    fetchProductsByIds(missingIds);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cartIdsKey, productsLoaded, cartReady, fetchProductsByIds]);
+
+  const notFoundIds = useMemo(
+    () => uniqueCartIds.filter((id) => !productsById[id] && Boolean(missingProductIds[id])),
+    [uniqueCartIds, productsById, missingProductIds],
+  );
+  const temporaryErrorIds = useMemo(
+    () =>
+      uniqueCartIds.filter(
+        (id) => !productsById[id] && !missingProductIds[id] && Boolean(productErrors[id]),
+      ),
+    [uniqueCartIds, productsById, missingProductIds, productErrors],
+  );
+  const hasTemporaryError = temporaryErrorIds.length > 0;
+  const hasNotFoundItem = notFoundIds.length > 0;
+  const hasIncompleteItems =
+    !productsLoaded ||
+    !cartReady ||
+    hasTemporaryError ||
+    hasNotFoundItem ||
+    uniqueCartIds.some((id) => !productsById[id]);
+  const isCartEmpty = cartLines.length === 0;
+  const canPlaceOrder = !isCartEmpty && !hasIncompleteItems;
+
+  const handleRetryMissing = useCallback(async () => {
+    if (temporaryErrorIds.length === 0) return;
+    setRetrying(true);
+    try {
+      await retryProductsByIds(temporaryErrorIds);
+    } finally {
+      setRetrying(false);
+    }
+  }, [retryProductsByIds, temporaryErrorIds]);
 
   const subtotal = useMemo(() => getCartAmount(), [getCartAmount]);
   const grandTotal = subtotal + (subtotal > 0 ? delivery_fee : 0);
@@ -255,6 +316,19 @@ export default function PlaceOrder() {
   const onSubmitHandler = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    if (!canPlaceOrder) {
+      const msg = isCartEmpty
+        ? 'Your cart is empty. Add items before placing an order.'
+        : hasTemporaryError
+        ? 'Some cart items failed to load. Please retry before placing your order.'
+        : hasNotFoundItem
+        ? 'Remove unavailable items from your cart before placing your order.'
+        : 'Please wait for all cart items to finish loading.';
+      toast.error(msg);
+      if (liveRef.current) liveRef.current.textContent = msg;
+      return;
+    }
+
     // Full re-validation on submit
     const allErrors = validateAll(formData);
     if (Object.keys(allErrors).length > 0) {
@@ -277,7 +351,7 @@ export default function PlaceOrder() {
       for (const items in cartItems) {
         for (const item in cartItems[items]) {
           if (cartItems[items][item] > 0) {
-            const itemInfo = structuredClone(getProductById(items));
+            const itemInfo = structuredClone(productsById[items]);
             if (itemInfo) {
               (itemInfo as Record<string, unknown>).size = item;
               (itemInfo as Record<string, unknown>).quantity = cartItems[items][item];
@@ -578,7 +652,7 @@ export default function PlaceOrder() {
                   type="submit"
                   variant="primary"
                   size="lg"
-                  disabled={submitting}
+                  disabled={submitting || !canPlaceOrder}
                   isLoading={submitting}
                   className="w-full font-semibold"
                 >
@@ -601,9 +675,72 @@ export default function PlaceOrder() {
                   Your Items
                 </span>
                 <div className="flex flex-col gap-2 max-h-52 overflow-y-auto scrollbar-none">
+                  {isCartEmpty && !hasIncompleteItems && (
+                    <p className="font-sans text-xs text-muted-ink">
+                      Your cart is empty. Add products before checking out.
+                    </p>
+                  )}
                   {cartLines.map(({ productId, size, qty }) => {
-                    const product = getProductById(productId);
-                    if (!product) return null;
+                    const product = productsById[productId];
+                    if (!product) {
+                      const isNotFound = Boolean(missingProductIds[productId]);
+                      const errorMsg = !isNotFound ? productErrors[productId] : undefined;
+                      return (
+                        <div
+                          key={`${productId}-${size}`}
+                          role="alert"
+                          className={`flex items-start justify-between gap-2 rounded-sm border p-2.5 ${
+                            isNotFound
+                              ? 'border-red-300 bg-red-50/60'
+                              : 'border-amber-300 bg-amber-50/60'
+                          }`}
+                        >
+                          <div className="flex items-start gap-2 min-w-0">
+                            <AlertTriangle
+                              className={`h-4 w-4 shrink-0 mt-0.5 stroke-[1.5] ${
+                                isNotFound ? 'text-red-600' : 'text-amber-700'
+                              }`}
+                              aria-hidden="true"
+                            />
+                            <div className="min-w-0">
+                              <p className="font-sans text-[10px] font-semibold uppercase tracking-wider text-base-ink">
+                                {isNotFound ? 'Product No Longer Available' : 'Could Not Load Item'}
+                              </p>
+                              <p className="font-sans text-[10px] text-muted-ink">
+                                {isNotFound
+                                  ? 'Remove this item to continue.'
+                                  : errorMsg || 'Unable to load item details. Please retry.'}
+                              </p>
+                              <p className="font-mono text-[10px] text-muted-ink mt-0.5">
+                                Size: {size} · Qty: {qty}
+                              </p>
+                            </div>
+                          </div>
+                          {isNotFound ? (
+                            <Button
+                              type="button"
+                              variant="secondary"
+                              size="sm"
+                              onClick={() => updateQuantity(productId, size, 0)}
+                              className="shrink-0 text-[10px] text-red-700 border-red-300 hover:bg-red-100"
+                            >
+                              Remove
+                            </Button>
+                          ) : (
+                            <Button
+                              type="button"
+                              variant="secondary"
+                              size="sm"
+                              onClick={handleRetryMissing}
+                              disabled={retrying}
+                              className="shrink-0 text-[10px]"
+                            >
+                              {retrying ? 'Retrying…' : 'Retry'}
+                            </Button>
+                          )}
+                        </div>
+                      );
+                    }
                     return (
                       <div
                         key={`${productId}-${size}`}
@@ -632,8 +769,36 @@ export default function PlaceOrder() {
 
               <hr className="border-base-ink/10" />
 
-              {/* Totals */}
-              <CartTotal />
+              {/* Totals — hidden while any cart item is unresolved */}
+              {hasIncompleteItems ? (
+                <div role="alert" className="flex flex-col gap-2.5 rounded-sm border border-amber-300 bg-amber-50/60 p-3.5">
+                  <p className="font-sans text-xs font-semibold uppercase tracking-wider text-base-ink">
+                    {hasTemporaryError ? 'Total Unavailable' : 'Action Required'}
+                  </p>
+                  <p className="font-sans text-xs text-muted-ink leading-relaxed">
+                    {hasTemporaryError
+                      ? 'Some items could not be loaded. Retry to verify the full total before placing your order.'
+                      : hasNotFoundItem
+                      ? 'Remove unavailable items from your cart to view the updated total and place your order.'
+                      : 'Loading all cart items before calculating your total.'}
+                  </p>
+                  {hasTemporaryError && (
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      onClick={handleRetryMissing}
+                      disabled={retrying}
+                      leftIcon={<RefreshCw className={`h-3 w-3 ${retrying ? 'animate-spin' : ''}`} />}
+                      className="self-start"
+                    >
+                      {retrying ? 'Retrying…' : 'Retry'}
+                    </Button>
+                  )}
+                </div>
+              ) : (
+                <CartTotal />
+              )}
 
               <hr className="border-base-ink/10" />
 
@@ -643,7 +808,7 @@ export default function PlaceOrder() {
                   type="submit"
                   variant="primary"
                   size="lg"
-                  disabled={submitting}
+                  disabled={submitting || !canPlaceOrder}
                   isLoading={submitting}
                   className="w-full font-semibold"
                 >
@@ -670,7 +835,11 @@ export default function PlaceOrder() {
           <span className="font-sans text-[9px] font-bold uppercase tracking-widest text-muted-ink">
             Total
           </span>
-          <PriceDisplay price={grandTotal} size="md" />
+          {hasIncompleteItems ? (
+            <span className="font-mono text-sm font-semibold text-muted-ink">Unavailable</span>
+          ) : (
+            <PriceDisplay price={grandTotal} size="md" />
+          )}
         </div>
         {submitting ? (
           <LoadingState layout="inline" message="Placing…" />
@@ -680,9 +849,11 @@ export default function PlaceOrder() {
             form="checkout-form"
             variant="primary"
             size="sm"
-            disabled={submitting}
+            disabled={submitting || !canPlaceOrder}
             onClick={() => {
-              (document.querySelector('form') as HTMLFormElement)?.requestSubmit();
+              if (canPlaceOrder) {
+                (document.querySelector('form') as HTMLFormElement)?.requestSubmit();
+              }
             }}
             className="font-semibold px-6 rounded-sm text-[10px] tracking-widest"
           >
