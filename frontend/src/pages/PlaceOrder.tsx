@@ -163,7 +163,7 @@ export default function PlaceOrder() {
     setCartItems,
     getCartAmount,
     delivery_fee,
-    products,
+    getProductById,
     currency,
   } = useShop();
 
@@ -197,7 +197,7 @@ export default function PlaceOrder() {
     return lines;
   }, [cartItems]);
 
-  const subtotal = useMemo(() => getCartAmount(), [cartItems, products]);
+  const subtotal = useMemo(() => getCartAmount(), [getCartAmount]);
   const grandTotal = subtotal + (subtotal > 0 ? delivery_fee : 0);
 
   // ─── Field Handlers ─────────────────────────────────────────────────────────
@@ -277,7 +277,7 @@ export default function PlaceOrder() {
       for (const items in cartItems) {
         for (const item in cartItems[items]) {
           if (cartItems[items][item] > 0) {
-            const itemInfo = structuredClone(products.find((p) => p._id === items));
+            const itemInfo = structuredClone(getProductById(items));
             if (itemInfo) {
               (itemInfo as Record<string, unknown>).size = item;
               (itemInfo as Record<string, unknown>).quantity = cartItems[items][item];
@@ -602,7 +602,7 @@ export default function PlaceOrder() {
                 </span>
                 <div className="flex flex-col gap-2 max-h-52 overflow-y-auto scrollbar-none">
                   {cartLines.map(({ productId, size, qty }) => {
-                    const product = products.find((p) => p._id === productId);
+                    const product = getProductById(productId);
                     if (!product) return null;
                     return (
                       <div

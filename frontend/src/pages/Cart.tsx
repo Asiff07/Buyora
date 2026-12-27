@@ -50,9 +50,18 @@ interface CartLineItem {
 
 export default function Cart() {
   const navigate = useNavigate();
-  const { products, cartItems, currency, delivery_fee, updateQuantity, getCartAmount } = useShop();
+  const {
+    cartItems,
+    cartReady,
+    productsLoaded,
+    getProductById,
+    fetchProductsByIds,
+    currency,
+    delivery_fee,
+    updateQuantity,
+    getCartAmount,
+  } = useShop();
 
-  const [cartData, setCartData] = useState<CartLineItem[]>([]);
   const [loading, setLoading] = useState(true);
 
   // Coupon local state
@@ -65,23 +74,46 @@ export default function Cart() {
   const liveRef = useRef<HTMLDivElement>(null);
 
   // Derive ordered cart line items from raw cartItems map
-  useEffect(() => {
-    if (products.length > 0) {
-      const lines: CartLineItem[] = [];
-      for (const itemId in cartItems) {
-        for (const size in cartItems[itemId]) {
-          if (cartItems[itemId][size] > 0) {
-            lines.push({ _id: itemId, size, quantity: cartItems[itemId][size] });
-          }
+  const cartData = useMemo(() => {
+    const lines: CartLineItem[] = [];
+    for (const itemId in cartItems) {
+      for (const size in cartItems[itemId]) {
+        if (cartItems[itemId][size] > 0) {
+          lines.push({ _id: itemId, size, quantity: cartItems[itemId][size] });
         }
       }
-      setCartData(lines);
-      setLoading(false);
     }
-  }, [cartItems, products]);
+    return lines;
+  }, [cartItems]);
+
+  // Hydrate any cart product IDs missing from the initial product list
+  useEffect(() => {
+    if (!productsLoaded || !cartReady) {
+      setLoading(true);
+      return;
+    }
+
+    const missingIds = [...new Set(cartData.map((line) => line._id))].filter(
+      (id) => !getProductById(id),
+    );
+    if (missingIds.length === 0) {
+      setLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setLoading(true);
+    fetchProductsByIds(missingIds).finally(() => {
+      if (!cancelled) setLoading(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [cartData, productsLoaded, cartReady, getProductById, fetchProductsByIds]);
 
   // Memoised subtotal so order summary updates without re-renders in siblings
-  const subtotal = useMemo(() => getCartAmount(), [cartItems, products]);
+  const subtotal = useMemo(() => getCartAmount(), [getCartAmount]);
   const grandTotal = useMemo(() => {
     const shipping = subtotal === 0 ? 0 : delivery_fee;
     return subtotal + shipping - couponDiscount;
@@ -199,7 +231,7 @@ export default function Cart() {
         {/* ─ Left: Cart Item List ─────────────────────────────────── */}
         <section className="md:col-span-7 flex flex-col gap-4" aria-label="Cart Items">
           {cartData.map((lineItem) => {
-            const productData = products.find((p: Product) => p._id === lineItem._id);
+            const productData = getProductById(lineItem._id);
             if (!productData) return null;
 
             const itemSubtotal = productData.price * lineItem.quantity;

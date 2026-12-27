@@ -19,6 +19,12 @@ export type CartItems = Record<string, Record<string, number>>;
 
 export interface ShopContextType {
   products: Product[];
+  productsById: Record<string, Product>;
+  productsLoaded: boolean;
+  cartReady: boolean;
+  getProductById: (productId: string) => Product | undefined;
+  fetchProductById: (productId: string) => Promise<Product | null>;
+  fetchProductsByIds: (productIds: string[]) => Promise<void>;
   currency: string;
   delivery_fee: number;
   search: string;

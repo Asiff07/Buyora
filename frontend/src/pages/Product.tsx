@@ -17,7 +17,7 @@ import { ArrowLeftRight, ShieldCheck, Headphones, MapPin, Truck } from 'lucide-r
 
 export default function Product() {
   const { productId } = useParams<{ productId: string }>();
-  const { products, currency, cartItems, addToCart, updateQuantity } = useShop();
+  const { fetchProductById, currency, cartItems, addToCart, updateQuantity } = useShop();
   const [productData, setProductData] = useState<ProductType | null>(null);
   const [image, setImage] = useState<string>('');
   const [size, setSize] = useState<string>('');
@@ -26,19 +26,33 @@ export default function Product() {
   const [activeTab, setActiveTab] = useState<string>('description');
   const mainImageRef = useRef<HTMLDivElement>(null);
 
-  // Fetch product specifications on change
+  // Fetch product specifications by ID so older products outside the initial list work
   useEffect(() => {
-    if (products && products.length > 0 && productId) {
-      const match = products.find((item) => item._id === productId);
+    let cancelled = false;
+    setLoading(true);
+    setProductData(null);
+    setImage('');
+    setSize('');
+    setQuantity(1);
+
+    if (!productId) {
+      setLoading(false);
+      return;
+    }
+
+    fetchProductById(productId).then((match) => {
+      if (cancelled) return;
       if (match) {
         setProductData(match);
         setImage(match.image[0] || '');
-        setLoading(false);
-      } else {
-        setLoading(false);
       }
-    }
-  }, [productId, products]);
+      setLoading(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [productId, fetchProductById]);
 
   // Accessibility: Keyboard Navigation inside Image Gallery
   const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {

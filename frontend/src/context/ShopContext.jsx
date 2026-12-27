@@ -1,6 +1,5 @@
 /* eslint-disable react-refresh/only-export-components */
-import React, { createContext, useEffect } from "react";
-import { useState } from "react";
+import React, { createContext, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
@@ -16,7 +15,91 @@ const ShopContextProvider = (props) => {
     const [showSearch, setShowSearch] = useState(false);
     const [cartItems, setCartItems] = useState({});
     const [products, setProducts] = useState([]);
+    const [extraProductsById, setExtraProductsById] = useState({});
+    const [productsLoaded, setProductsLoaded] = useState(false);
+    const [cartReady, setCartReady] = useState(() => !localStorage.getItem('token'));
     const [token, setToken] = useState('');
+    const inFlightProductFetches = useRef(new Map());
+    const failedProductIds = useRef(new Set());
+
+    const productsById = useMemo(() => {
+        const map = { ...extraProductsById };
+        for (const product of products) {
+            map[product._id] = product;
+        }
+        return map;
+    }, [products, extraProductsById]);
+
+    const productsByIdRef = useRef(productsById);
+    useEffect(() => {
+        productsByIdRef.current = productsById;
+    }, [productsById]);
+
+    const getProductById = useCallback(
+        (productId) => (productId ? productsById[productId] : undefined),
+        [productsById]
+    );
+
+    const fetchProductById = useCallback(
+        async (productId) => {
+            if (!productId) return null;
+            if (productsByIdRef.current[productId]) {
+                return productsByIdRef.current[productId];
+            }
+            if (failedProductIds.current.has(productId)) {
+                return null;
+            }
+            const existing = inFlightProductFetches.current.get(productId);
+            if (existing) {
+                return existing;
+            }
+
+            const request = axios
+                .get(`${backendUrl}/api/product/${productId}`)
+                .then((response) => {
+                    if (response.data?.success && response.data.product) {
+                        const fetched = response.data.product;
+                        productsByIdRef.current = {
+                            ...productsByIdRef.current,
+                            [fetched._id]: fetched,
+                        };
+                        setExtraProductsById((prev) =>
+                            prev[fetched._id] ? prev : { ...prev, [fetched._id]: fetched }
+                        );
+                        return fetched;
+                    }
+                    failedProductIds.current.add(productId);
+                    return null;
+                })
+                .catch((error) => {
+                    if (error?.response?.status === 404 || error?.response?.status === 400) {
+                        failedProductIds.current.add(productId);
+                    } else {
+                        console.log("Error fetching product by id:", error);
+                    }
+                    return null;
+                })
+                .finally(() => {
+                    inFlightProductFetches.current.delete(productId);
+                });
+
+            inFlightProductFetches.current.set(productId, request);
+            return request;
+        },
+        [backendUrl]
+    );
+
+    const fetchProductsByIds = useCallback(
+        async (productIds) => {
+            const uniqueIds = [...new Set(productIds.filter(Boolean))];
+            const missingIds = uniqueIds.filter(
+                (id) => !productsByIdRef.current[id] && !failedProductIds.current.has(id)
+            );
+            if (missingIds.length === 0) return;
+            await Promise.all(missingIds.map((id) => fetchProductById(id)));
+        },
+        [fetchProductById]
+    );
 
     const addToCart = async (itemId, size) => {
 
@@ -81,25 +164,25 @@ const ShopContextProvider = (props) => {
     }
 
 
-   const getCartAmount = () => {
-    let totalAmount = 0;
-    for (const items in cartItems) {
-        const itemInfo = products.find((product) => product._id === items);
+    const getCartAmount = useCallback(() => {
+        let totalAmount = 0;
+        for (const items in cartItems) {
+            const itemInfo = productsById[items];
 
-        if (!itemInfo) continue; // Skip if product not found or not loaded yet
+            if (!itemInfo) continue; // Skip if product not found or not loaded yet
 
-        for (const item in cartItems[items]) {
-            try {
-                if (cartItems[items][item] > 0) {
-                    totalAmount += cartItems[items][item] * itemInfo.price;
+            for (const item in cartItems[items]) {
+                try {
+                    if (cartItems[items][item] > 0) {
+                        totalAmount += cartItems[items][item] * itemInfo.price;
+                    }
+                } catch (error) {
+                    console.log(error);
                 }
-            } catch (error) {
-                console.log(error);
             }
         }
-    }
-    return totalAmount;
-};
+        return totalAmount;
+    }, [cartItems, productsById]);
 
 
     const navigate = useNavigate();
@@ -117,12 +200,28 @@ const ShopContextProvider = (props) => {
         } catch (error) {
             console.log("Error fetching products data:", error);
             toast.error(error.message);
+        } finally {
+            setProductsLoaded(true);
         }
     }
     useEffect(() => {
         getProductsData()
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
+
+    useEffect(() => {
+        if (!productsLoaded || !cartReady) return;
+        const activeIds = [];
+        for (const itemId in cartItems) {
+            const sizes = cartItems[itemId];
+            if (sizes && Object.values(sizes).some((qty) => qty > 0)) {
+                activeIds.push(itemId);
+            }
+        }
+        if (activeIds.length > 0) {
+            fetchProductsByIds(activeIds);
+        }
+    }, [cartItems, productsLoaded, cartReady, fetchProductsByIds]);
 
 
 
@@ -135,6 +234,8 @@ const ShopContextProvider = (props) => {
         }catch(error){
             console.log(error);
             toast.error(error.message);
+        }finally{
+            setCartReady(true);
         }
     }
 
@@ -149,7 +250,9 @@ const ShopContextProvider = (props) => {
     },[])
 
     const value = {
-        products, currency, delivery_fee,
+        products, productsById, productsLoaded, cartReady,
+        getProductById, fetchProductById, fetchProductsByIds,
+        currency, delivery_fee,
         search, setSearch,
         showSearch, setShowSearch,
         cartItems, addToCart,setCartItems,
