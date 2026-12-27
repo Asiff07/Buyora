@@ -207,7 +207,7 @@ export default function Navbar() {
                   initial={{ scale: 0.6, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.6, opacity: 0 }}
-                  className="absolute bottom-1 right-1 flex h-4 min-w-[16px] items-center justify-center bg-focal-accent px-1 text-[8px] font-mono text-base-ink font-bold rounded-full"
+                  className="absolute bottom-1 right-1 flex h-4 min-w-[16px] items-center justify-center bg-focal-accent px-1 text-[10px] leading-none font-mono text-base-alabaster font-bold rounded-full"
                   aria-hidden="true"
                 >
                   {cartCount}
