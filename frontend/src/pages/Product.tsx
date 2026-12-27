@@ -5,7 +5,6 @@ import { useAuth } from '../hooks/useAuth';
 import RelatedProducts from '../components/RelatedProducts';
 import Button from '../components/ui/Button';
 import PriceDisplay from '../components/ui/PriceDisplay';
-import Rating from '../components/ui/Rating';
 import Badge from '../components/ui/Badge';
 import Card from '../components/ui/Card';
 import Tabs from '../components/ui/Tabs';
@@ -199,28 +198,6 @@ export default function Product() {
         </div>
       ),
     },
-    {
-      id: 'reviews',
-      label: 'Reviews (122)',
-      content: (
-        <div className="flex flex-col gap-4">
-          {Array.from({ length: 3 }).map((_, i) => (
-            <Card key={i} padding="sm" className="border border-base-ink/10 flex flex-col gap-2">
-              <div className="flex items-center justify-between">
-                <div className="flex flex-col">
-                  <span className="font-sans text-xs font-semibold text-base-ink">Verified Buyer {i + 1}</span>
-                  <span className="font-mono text-[10px] text-muted-ink">July 2026</span>
-                </div>
-                <Rating rating={i === 2 ? 4 : 5} size="sm" />
-              </div>
-              <p className="font-sans text-xs text-muted-ink leading-relaxed">
-                Superb quality and fit. The material feels heavy, structured, and luxurious. Fits true to size and colors match the pictures perfectly.
-              </p>
-            </Card>
-          ))}
-        </div>
-      ),
-    },
   ];
 
   return (
@@ -303,19 +280,11 @@ export default function Product() {
             <Badge variant="success">IN STOCK</Badge>
           </div>
 
-          {/* Title & Ratings row */}
+          {/* Title row */}
           <div className="flex flex-col gap-2">
             <h1 className="font-display text-2xl lg:text-3xl text-base-ink font-semibold uppercase tracking-wide leading-tight">
               {productData.name}
             </h1>
-            
-            {/* Rating summary */}
-            <div className="flex items-center gap-2">
-              <Rating rating={4.5} reviewsCount={122} size="sm" />
-              <a href="#tab-panel-reviews" className="font-sans text-[11px] text-focal-accent hover:underline tracking-wide font-semibold">
-                READ REVIEWS
-              </a>
-            </div>
           </div>
 
           {/* Price Display */}
@@ -419,7 +388,7 @@ export default function Product() {
         </div>
       </div>
 
-      {/* Tabs Panel: Description / Specs / Reviews */}
+      {/* Tabs Panel: Description / Specs */}
       <section className="mt-10 border-t border-base-ink/10 pt-10" aria-label="Detailed Product Information">
         <Tabs 
           items={tabItems} 

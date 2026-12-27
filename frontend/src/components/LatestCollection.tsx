@@ -82,8 +82,6 @@ export default function LatestCollection() {
                   images={item.image}
                   name={item.name}
                   price={item.price}
-                  rating={4}
-                  reviewsCount={88}
                 />
               </Link>
             ))}

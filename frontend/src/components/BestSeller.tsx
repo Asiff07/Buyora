@@ -83,8 +83,6 @@ export default function BestSeller() {
                   images={item.image}
                   name={item.name}
                   price={item.price}
-                  rating={5}
-                  reviewsCount={124}
                 />
               </Link>
             ))}

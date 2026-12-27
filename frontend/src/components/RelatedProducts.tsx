@@ -49,8 +49,6 @@ export default function RelatedProducts({ category, subcategory }: RelatedProduc
               images={item.image}
               name={item.name}
               price={item.price}
-              rating={4.2}
-              reviewsCount={64}
             />
           </Link>
         ))}
