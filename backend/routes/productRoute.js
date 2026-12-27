@@ -1,5 +1,5 @@
 import express from 'express';
-import { addProduct, removeProduct, singleProduct, listProducts } from '../controllers/productController.js';
+import { addProduct, removeProduct, updateProduct, singleProduct, listProducts } from '../controllers/productController.js';
 import upload from '../middleware/multer.js';
 import adminAuth from '../middleware/adminAuth.js';
 import { rateLimiter } from '../middleware/rateLimiter.js';
@@ -14,6 +14,7 @@ productRouter.post('/add',adminAuth, rateLimiter({
 
 productRouter.post('/remove',adminAuth, removeProduct);
 productRouter.get('/list', listProducts);
+productRouter.put('/:id', adminAuth, updateProduct);
 productRouter.get('/:id', singleProduct);
 
 export default productRouter;

@@ -1,0 +1,8282 @@
+[
+  {
+    "scenario": "detail",
+    "rps": 100,
+    "cache": "OFF",
+    "n": 3,
+    "status": "OK",
+    "saturatedCount": 0,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 100.00833333333334,
+      "min": 100.00833333333334,
+      "max": 100.00833333333334,
+      "values": [
+        100.00833333333334,
+        100.00833333333334,
+        100.00833333333334
+      ]
+    },
+    "p50": {
+      "median": 3.184772,
+      "min": 3.170514,
+      "max": 3.212888,
+      "values": [
+        3.170514,
+        3.184772,
+        3.212888
+      ]
+    },
+    "p95": {
+      "median": 3.844926,
+      "min": 3.830345,
+      "max": 3.857651,
+      "values": [
+        3.830345,
+        3.844926,
+        3.857651
+      ]
+    },
+    "p99": {
+      "median": 4.637,
+      "min": 4.390064,
+      "max": 4.641614,
+      "values": [
+        4.390064,
+        4.637,
+        4.641614
+      ]
+    },
+    "hitP50": null,
+    "hitP95": null,
+    "missP50": {
+      "median": 3.184772,
+      "min": 3.170514,
+      "max": 3.212888,
+      "values": [
+        3.170514,
+        3.184772,
+        3.212888
+      ]
+    },
+    "missP95": {
+      "median": 3.844926,
+      "min": 3.830345,
+      "max": 3.857651,
+      "values": [
+        3.830345,
+        3.844926,
+        3.857651
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "appHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "listHitRatio": null,
+    "detailHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "redisDiagHitRatio": null,
+    "mongoQuery": {
+      "median": 11783,
+      "min": 11775,
+      "max": 11818,
+      "values": [
+        11775,
+        11783,
+        11818
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 12,
+      "values": [
+        0,
+        0,
+        12
+      ]
+    },
+    "mongoCommand": {
+      "median": 30,
+      "min": 28,
+      "max": 30,
+      "values": [
+        28,
+        30,
+        30
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.0716,
+          "min": 0.0707,
+          "max": 0.072,
+          "values": [
+            0.0707,
+            0.0716,
+            0.072
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 238,
+          "min": 236.7,
+          "max": 240.1,
+          "values": [
+            236.7,
+            238,
+            240.1
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.013,
+          "min": 0.0129,
+          "max": 0.0134,
+          "values": [
+            0.0129,
+            0.013,
+            0.0134
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 8.94,
+          "min": 8.83,
+          "max": 9.06,
+          "values": [
+            8.83,
+            8.94,
+            9.06
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.2332,
+          "min": 0.2303,
+          "max": 0.236,
+          "values": [
+            0.2303,
+            0.2332,
+            0.236
+          ]
+        },
+        "throttlePct": {
+          "median": 0.332,
+          "min": 0.332,
+          "max": 0.414,
+          "values": [
+            0.332,
+            0.332,
+            0.414
+          ]
+        },
+        "maxMemMiB": {
+          "median": 56.46,
+          "min": 56.2,
+          "max": 56.5,
+          "values": [
+            56.2,
+            56.46,
+            56.5
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0402,
+          "min": 0.0402,
+          "max": 0.0405,
+          "values": [
+            0.0402,
+            0.0402,
+            0.0405
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.93,
+          "min": 9.86,
+          "max": 10.22,
+          "values": [
+            9.86,
+            9.93,
+            10.22
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.1775,
+          "min": 0.1769,
+          "max": 0.1797,
+          "values": [
+            0.1769,
+            0.1775,
+            0.1797
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 292.5,
+          "min": 292.4,
+          "max": 294.9,
+          "values": [
+            292.4,
+            292.5,
+            294.9
+          ]
+        }
+      }
+    },
+    "writes": 0,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 0,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 0,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "detail",
+    "rps": 100,
+    "cache": "ON",
+    "n": 3,
+    "status": "OK",
+    "saturatedCount": 0,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 100.00833333333334,
+      "min": 100.00833333333334,
+      "max": 100.00833333333334,
+      "values": [
+        100.00833333333334,
+        100.00833333333334,
+        100.00833333333334
+      ]
+    },
+    "p50": {
+      "median": 2.091628,
+      "min": 2.085697,
+      "max": 2.098143,
+      "values": [
+        2.085697,
+        2.091628,
+        2.098143
+      ]
+    },
+    "p95": {
+      "median": 4.656313,
+      "min": 4.652889,
+      "max": 4.694052,
+      "values": [
+        4.652889,
+        4.656313,
+        4.694052
+      ]
+    },
+    "p99": {
+      "median": 5.340721,
+      "min": 5.339172,
+      "max": 5.387204,
+      "values": [
+        5.339172,
+        5.340721,
+        5.387204
+      ]
+    },
+    "hitP50": {
+      "median": 2.044017,
+      "min": 2.0402880000000003,
+      "max": 2.0449,
+      "values": [
+        2.0402880000000003,
+        2.044017,
+        2.0449
+      ]
+    },
+    "hitP95": {
+      "median": 2.6763095,
+      "min": 2.6694413,
+      "max": 2.6847484,
+      "values": [
+        2.6694413,
+        2.6763095,
+        2.6847484
+      ]
+    },
+    "missP50": {
+      "median": 4.455604,
+      "min": 4.432664,
+      "max": 4.45828,
+      "values": [
+        4.432664,
+        4.455604,
+        4.45828
+      ]
+    },
+    "missP95": {
+      "median": 5.40100775,
+      "min": 5.3936926,
+      "max": 5.4213217999999985,
+      "values": [
+        5.3936926,
+        5.40100775,
+        5.4213217999999985
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "appHitRatio": {
+      "median": 83.95967002749771,
+      "min": 83.45137905174569,
+      "max": 84.10132488959253,
+      "values": [
+        83.45137905174569,
+        83.95967002749771,
+        84.10132488959253
+      ]
+    },
+    "listHitRatio": null,
+    "detailHitRatio": {
+      "median": 83.95967002749771,
+      "min": 83.45137905174569,
+      "max": 84.10132488959253,
+      "values": [
+        83.45137905174569,
+        83.95967002749771,
+        84.10132488959253
+      ]
+    },
+    "redisDiagHitRatio": {
+      "median": 84.00999999999999,
+      "min": 83.45,
+      "max": 84.16,
+      "values": [
+        83.45,
+        84.00999999999999,
+        84.16
+      ]
+    },
+    "mongoQuery": {
+      "median": 1885,
+      "min": 1868,
+      "max": 1952,
+      "values": [
+        1868,
+        1885,
+        1952
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mongoCommand": {
+      "median": 28,
+      "min": 28,
+      "max": 30,
+      "values": [
+        28,
+        28,
+        30
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.0186,
+          "min": 0.0183,
+          "max": 0.0187,
+          "values": [
+            0.0183,
+            0.0186,
+            0.0187
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 239.3,
+          "min": 236.2,
+          "max": 239.6,
+          "values": [
+            236.2,
+            239.3,
+            239.6
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0304,
+          "min": 0.0304,
+          "max": 0.0305,
+          "values": [
+            0.0304,
+            0.0304,
+            0.0305
+          ]
+        },
+        "throttlePct": {
+          "median": 0.08,
+          "min": 0,
+          "max": 0.082,
+          "values": [
+            0,
+            0.08,
+            0.082
+          ]
+        },
+        "maxMemMiB": {
+          "median": 13.81,
+          "min": 13.48,
+          "max": 17.81,
+          "values": [
+            13.48,
+            13.81,
+            17.81
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.1763,
+          "min": 0.1754,
+          "max": 0.1786,
+          "values": [
+            0.1754,
+            0.1763,
+            0.1786
+          ]
+        },
+        "throttlePct": {
+          "median": 0.244,
+          "min": 0,
+          "max": 0.333,
+          "values": [
+            0,
+            0.244,
+            0.333
+          ]
+        },
+        "maxMemMiB": {
+          "median": 55.71,
+          "min": 53.49,
+          "max": 56.23,
+          "values": [
+            53.49,
+            55.71,
+            56.23
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0407,
+          "min": 0.0393,
+          "max": 0.0409,
+          "values": [
+            0.0393,
+            0.0407,
+            0.0409
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.93,
+          "min": 9.84,
+          "max": 10.05,
+          "values": [
+            9.84,
+            9.93,
+            10.05
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.1802,
+          "min": 0.1756,
+          "max": 0.1826,
+          "values": [
+            0.1756,
+            0.1802,
+            0.1826
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.084,
+          "values": [
+            0,
+            0,
+            0.084
+          ]
+        },
+        "maxMemMiB": {
+          "median": 291.8,
+          "min": 287,
+          "max": 291.9,
+          "values": [
+            287,
+            291.8,
+            291.9
+          ]
+        }
+      }
+    },
+    "writes": 0,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 0,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 0,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "detail",
+    "rps": 250,
+    "cache": "OFF",
+    "n": 3,
+    "status": "OK",
+    "saturatedCount": 0,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 250.00833333333333,
+      "min": 250,
+      "max": 250.00833333333333,
+      "values": [
+        250,
+        250.00833333333333,
+        250.00833333333333
+      ]
+    },
+    "p50": {
+      "median": 2.8902815,
+      "min": 2.875664,
+      "max": 2.941001,
+      "values": [
+        2.875664,
+        2.8902815,
+        2.941001
+      ]
+    },
+    "p95": {
+      "median": 5.706656,
+      "min": 5.162488,
+      "max": 6.730393349999983,
+      "values": [
+        5.162488,
+        5.706656,
+        6.730393349999983
+      ]
+    },
+    "p99": {
+      "median": 42.32157,
+      "min": 40.397747,
+      "max": 48.88296851999982,
+      "values": [
+        40.397747,
+        42.32157,
+        48.88296851999982
+      ]
+    },
+    "hitP50": null,
+    "hitP95": null,
+    "missP50": {
+      "median": 2.8902815,
+      "min": 2.875664,
+      "max": 2.941001,
+      "values": [
+        2.875664,
+        2.8902815,
+        2.941001
+      ]
+    },
+    "missP95": {
+      "median": 5.706656,
+      "min": 5.162488,
+      "max": 6.730393349999983,
+      "values": [
+        5.162488,
+        5.706656,
+        6.730393349999983
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "appHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "listHitRatio": null,
+    "detailHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "redisDiagHitRatio": null,
+    "mongoQuery": {
+      "median": 29418,
+      "min": 29371,
+      "max": 29448,
+      "values": [
+        29371,
+        29418,
+        29448
+      ]
+    },
+    "mongoUpdate": {
+      "median": 15,
+      "min": 0,
+      "max": 34,
+      "values": [
+        0,
+        15,
+        34
+      ]
+    },
+    "mongoCommand": {
+      "median": 30,
+      "min": 28,
+      "max": 34,
+      "values": [
+        28,
+        30,
+        34
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.1466,
+          "min": 0.1448,
+          "max": 0.1471,
+          "values": [
+            0.1448,
+            0.1466,
+            0.1471
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 231.1,
+          "min": 228.7,
+          "max": 234.9,
+          "values": [
+            228.7,
+            231.1,
+            234.9
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0129,
+          "min": 0.0129,
+          "max": 0.0137,
+          "values": [
+            0.0129,
+            0.0129,
+            0.0137
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.116,
+          "values": [
+            0,
+            0,
+            0.116
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.17,
+          "min": 8.98,
+          "max": 12.41,
+          "values": [
+            8.98,
+            9.17,
+            12.41
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.5481,
+          "min": 0.543,
+          "max": 0.5485,
+          "values": [
+            0.543,
+            0.5481,
+            0.5485
+          ]
+        },
+        "throttlePct": {
+          "median": 4.88,
+          "min": 4.624,
+          "max": 5.041,
+          "values": [
+            4.624,
+            4.88,
+            5.041
+          ]
+        },
+        "maxMemMiB": {
+          "median": 58.88,
+          "min": 58.29,
+          "max": 59.05,
+          "values": [
+            58.29,
+            58.88,
+            59.05
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0858,
+          "min": 0.0856,
+          "max": 0.0866,
+          "values": [
+            0.0856,
+            0.0858,
+            0.0866
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.084,
+          "values": [
+            0,
+            0,
+            0.084
+          ]
+        },
+        "maxMemMiB": {
+          "median": 10.78,
+          "min": 10.65,
+          "max": 10.82,
+          "values": [
+            10.65,
+            10.78,
+            10.82
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.3423,
+          "min": 0.3398,
+          "max": 0.3469,
+          "values": [
+            0.3398,
+            0.3423,
+            0.3469
+          ]
+        },
+        "throttlePct": {
+          "median": 0.084,
+          "min": 0.084,
+          "max": 0.168,
+          "values": [
+            0.084,
+            0.084,
+            0.168
+          ]
+        },
+        "maxMemMiB": {
+          "median": 593.2,
+          "min": 592.9,
+          "max": 595.4,
+          "values": [
+            592.9,
+            593.2,
+            595.4
+          ]
+        }
+      }
+    },
+    "writes": 0,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 0,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 0,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "detail",
+    "rps": 250,
+    "cache": "ON",
+    "n": 3,
+    "status": "OK",
+    "saturatedCount": 0,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 250.00833333333333,
+      "min": 250.00833333333333,
+      "max": 250.00833333333333,
+      "values": [
+        250.00833333333333,
+        250.00833333333333,
+        250.00833333333333
+      ]
+    },
+    "p50": {
+      "median": 1.823408,
+      "min": 1.804996,
+      "max": 1.827561,
+      "values": [
+        1.804996,
+        1.823408,
+        1.827561
+      ]
+    },
+    "p95": {
+      "median": 4.226106,
+      "min": 4.201707,
+      "max": 4.25756,
+      "values": [
+        4.201707,
+        4.226106,
+        4.25756
+      ]
+    },
+    "p99": {
+      "median": 11.251463,
+      "min": 9.937075,
+      "max": 15.012175,
+      "values": [
+        9.937075,
+        11.251463,
+        15.012175
+      ]
+    },
+    "hitP50": {
+      "median": 1.804333,
+      "min": 1.780348,
+      "max": 1.80571,
+      "values": [
+        1.780348,
+        1.804333,
+        1.80571
+      ]
+    },
+    "hitP95": {
+      "median": 2.7255474999999993,
+      "min": 2.672038999999999,
+      "max": 2.855010999999999,
+      "values": [
+        2.672038999999999,
+        2.7255474999999993,
+        2.855010999999999
+      ]
+    },
+    "missP50": {
+      "median": 3.8938905,
+      "min": 3.883656,
+      "max": 3.9228015,
+      "values": [
+        3.883656,
+        3.8938905,
+        3.9228015
+      ]
+    },
+    "missP95": {
+      "median": 6.017335399999995,
+      "min": 5.94298505,
+      "max": 6.834911799999999,
+      "values": [
+        5.94298505,
+        6.017335399999995,
+        6.834911799999999
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "appHitRatio": {
+      "median": 88.22705909803007,
+      "min": 88.1937268757708,
+      "max": 88.44371854271525,
+      "values": [
+        88.1937268757708,
+        88.22705909803007,
+        88.44371854271525
+      ]
+    },
+    "listHitRatio": null,
+    "detailHitRatio": {
+      "median": 88.22705909803007,
+      "min": 88.1937268757708,
+      "max": 88.44371854271525,
+      "values": [
+        88.1937268757708,
+        88.22705909803007,
+        88.44371854271525
+      ]
+    },
+    "redisDiagHitRatio": {
+      "median": 88.31,
+      "min": 88.22,
+      "max": 88.46000000000001,
+      "values": [
+        88.22,
+        88.31,
+        88.46000000000001
+      ]
+    },
+    "mongoQuery": {
+      "median": 3429,
+      "min": 3376,
+      "max": 3459,
+      "values": [
+        3376,
+        3429,
+        3459
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 30,
+      "values": [
+        0,
+        0,
+        30
+      ]
+    },
+    "mongoCommand": {
+      "median": 29,
+      "min": 28,
+      "max": 30,
+      "values": [
+        28,
+        29,
+        30
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.0246,
+          "min": 0.0244,
+          "max": 0.0257,
+          "values": [
+            0.0244,
+            0.0246,
+            0.0257
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 232.5,
+          "min": 227.7,
+          "max": 233,
+          "values": [
+            227.7,
+            232.5,
+            233
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0476,
+          "min": 0.0467,
+          "max": 0.0484,
+          "values": [
+            0.0467,
+            0.0476,
+            0.0484
+          ]
+        },
+        "throttlePct": {
+          "median": 0.081,
+          "min": 0,
+          "max": 0.082,
+          "values": [
+            0,
+            0.081,
+            0.082
+          ]
+        },
+        "maxMemMiB": {
+          "median": 15.62,
+          "min": 15.48,
+          "max": 15.88,
+          "values": [
+            15.48,
+            15.62,
+            15.88
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.3829,
+          "min": 0.3816,
+          "max": 0.3852,
+          "values": [
+            0.3816,
+            0.3829,
+            0.3852
+          ]
+        },
+        "throttlePct": {
+          "median": 3.065,
+          "min": 2.645,
+          "max": 3.645,
+          "values": [
+            2.645,
+            3.065,
+            3.645
+          ]
+        },
+        "maxMemMiB": {
+          "median": 57.93,
+          "min": 57.62,
+          "max": 58.15,
+          "values": [
+            57.62,
+            57.93,
+            58.15
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0845,
+          "min": 0.0839,
+          "max": 0.0857,
+          "values": [
+            0.0839,
+            0.0845,
+            0.0857
+          ]
+        },
+        "throttlePct": {
+          "median": 0.084,
+          "min": 0,
+          "max": 0.084,
+          "values": [
+            0,
+            0.084,
+            0.084
+          ]
+        },
+        "maxMemMiB": {
+          "median": 10.77,
+          "min": 10.54,
+          "max": 11.03,
+          "values": [
+            10.54,
+            10.77,
+            11.03
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.3517,
+          "min": 0.3501,
+          "max": 0.3538,
+          "values": [
+            0.3501,
+            0.3517,
+            0.3538
+          ]
+        },
+        "throttlePct": {
+          "median": 0.168,
+          "min": 0.168,
+          "max": 0.168,
+          "values": [
+            0.168,
+            0.168,
+            0.168
+          ]
+        },
+        "maxMemMiB": {
+          "median": 596.1,
+          "min": 591.8,
+          "max": 605.5,
+          "values": [
+            591.8,
+            596.1,
+            605.5
+          ]
+        }
+      }
+    },
+    "writes": 0,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 0,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 0,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "detail",
+    "rps": 500,
+    "cache": "OFF",
+    "n": 3,
+    "status": "SATURATED",
+    "saturatedCount": 3,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 328.31666666666666,
+      "min": 321.73333333333335,
+      "max": 339.45,
+      "values": [
+        321.73333333333335,
+        328.31666666666666,
+        339.45
+      ]
+    },
+    "p50": {
+      "median": 504.85922,
+      "min": 459.140768,
+      "max": 522.049029,
+      "values": [
+        459.140768,
+        504.85922,
+        522.049029
+      ]
+    },
+    "p95": {
+      "median": 5020.5370623,
+      "min": 5020.5243104,
+      "max": 5115.9890125,
+      "values": [
+        5020.5243104,
+        5020.5370623,
+        5115.9890125
+      ]
+    },
+    "p99": {
+      "median": 5326.130466319999,
+      "min": 5319.934463189999,
+      "max": 5545.16520357,
+      "values": [
+        5319.934463189999,
+        5326.130466319999,
+        5545.16520357
+      ]
+    },
+    "hitP50": null,
+    "hitP95": null,
+    "missP50": {
+      "median": 400.93446,
+      "min": 245.161333,
+      "max": 424.514539,
+      "values": [
+        245.161333,
+        400.93446,
+        424.514539
+      ]
+    },
+    "missP95": {
+      "median": 1124.8212979999998,
+      "min": 820.8799303999998,
+      "max": 1467.4786702999993,
+      "values": [
+        820.8799303999998,
+        1124.8212979999998,
+        1467.4786702999993
+      ]
+    },
+    "errPct": {
+      "median": 21.33864663180872,
+      "min": 20.933372612559534,
+      "max": 23.184314131786156,
+      "values": [
+        20.933372612559534,
+        21.33864663180872,
+        23.184314131786156
+      ]
+    },
+    "droppedPct": {
+      "median": 34.28333333333333,
+      "min": 31.428333333333335,
+      "max": 35.391666666666666,
+      "values": [
+        31.428333333333335,
+        34.28333333333333,
+        35.391666666666666
+      ]
+    },
+    "droppedCount": {
+      "median": 20570,
+      "min": 18857,
+      "max": 21235,
+      "values": [
+        18857,
+        20570,
+        21235
+      ]
+    },
+    "appHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "listHitRatio": null,
+    "detailHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "redisDiagHitRatio": null,
+    "mongoQuery": {
+      "median": 32969,
+      "min": 32045,
+      "max": 35119,
+      "values": [
+        32045,
+        32969,
+        35119
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 82,
+      "values": [
+        0,
+        0,
+        82
+      ]
+    },
+    "mongoCommand": {
+      "median": 64,
+      "min": 28,
+      "max": 93,
+      "values": [
+        28,
+        64,
+        93
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.2026,
+          "min": 0.1999,
+          "max": 0.2054,
+          "values": [
+            0.1999,
+            0.2026,
+            0.2054
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 228.9,
+          "min": 228.4,
+          "max": 230.6,
+          "values": [
+            228.4,
+            228.9,
+            230.6
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0192,
+          "min": 0.0174,
+          "max": 0.0197,
+          "values": [
+            0.0174,
+            0.0192,
+            0.0197
+          ]
+        },
+        "throttlePct": {
+          "median": 1.287,
+          "min": 0.842,
+          "max": 1.834,
+          "values": [
+            0.842,
+            1.287,
+            1.834
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.85,
+          "min": 9.2,
+          "max": 12.46,
+          "values": [
+            9.2,
+            9.85,
+            12.46
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.9509,
+          "min": 0.944,
+          "max": 0.9694,
+          "values": [
+            0.944,
+            0.9509,
+            0.9694
+          ]
+        },
+        "throttlePct": {
+          "median": 88.898,
+          "min": 88.48,
+          "max": 93.354,
+          "values": [
+            88.48,
+            88.898,
+            93.354
+          ]
+        },
+        "maxMemMiB": {
+          "median": 64.57,
+          "min": 62.01,
+          "max": 69.2,
+          "values": [
+            62.01,
+            64.57,
+            69.2
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.1316,
+          "min": 0.1296,
+          "max": 0.134,
+          "values": [
+            0.1296,
+            0.1316,
+            0.134
+          ]
+        },
+        "throttlePct": {
+          "median": 0.241,
+          "min": 0,
+          "max": 0.325,
+          "values": [
+            0,
+            0.241,
+            0.325
+          ]
+        },
+        "maxMemMiB": {
+          "median": 25.74,
+          "min": 25.36,
+          "max": 26.61,
+          "values": [
+            25.36,
+            25.74,
+            26.61
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.7486,
+          "min": 0.7208,
+          "max": 0.7648,
+          "values": [
+            0.7208,
+            0.7486,
+            0.7648
+          ]
+        },
+        "throttlePct": {
+          "median": 0.399,
+          "min": 0.327,
+          "max": 0.41,
+          "values": [
+            0.327,
+            0.399,
+            0.41
+          ]
+        },
+        "maxMemMiB": {
+          "median": 1536,
+          "min": 1536,
+          "max": 1536,
+          "values": [
+            1536,
+            1536,
+            1536
+          ]
+        }
+      }
+    },
+    "writes": 0,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 0,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 0,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "detail",
+    "rps": 500,
+    "cache": "ON",
+    "n": 3,
+    "status": "INVALID",
+    "saturatedCount": 1,
+    "invalidCount": 1,
+    "achievedRps": {
+      "median": 498.675,
+      "min": 490.56666666666666,
+      "max": 500.0083333333333,
+      "values": [
+        490.56666666666666,
+        498.675,
+        500.0083333333333
+      ]
+    },
+    "p50": {
+      "median": 3.7521839999999997,
+      "min": 1.965315,
+      "max": 4.553399,
+      "values": [
+        1.965315,
+        3.7521839999999997,
+        4.553399
+      ]
+    },
+    "p95": {
+      "median": 216.557248,
+      "min": 34.039115,
+      "max": 302.65108484999917,
+      "values": [
+        34.039115,
+        216.557248,
+        302.65108484999917
+      ]
+    },
+    "p99": {
+      "median": 1180.1127989999654,
+      "min": 97.483527,
+      "max": 1502.7394385200043,
+      "values": [
+        97.483527,
+        1180.1127989999654,
+        1502.7394385200043
+      ]
+    },
+    "hitP50": {
+      "median": 3.054142,
+      "min": 1.898761,
+      "max": 3.8404949999999998,
+      "values": [
+        1.898761,
+        3.054142,
+        3.8404949999999998
+      ]
+    },
+    "hitP95": {
+      "median": 200.77953884999997,
+      "min": 32.320836299999904,
+      "max": 284.9969122,
+      "values": [
+        32.320836299999904,
+        200.77953884999997,
+        284.9969122
+      ]
+    },
+    "missP50": {
+      "median": 6.247878,
+      "min": 4.7354,
+      "max": 10.993669,
+      "values": [
+        4.7354,
+        6.247878,
+        10.993669
+      ]
+    },
+    "missP95": {
+      "median": 367.4079637999999,
+      "min": 58.081674499999885,
+      "max": 418.16439009999993,
+      "values": [
+        58.081674499999885,
+        367.4079637999999,
+        418.16439009999993
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0.5198070258884284,
+      "values": [
+        0,
+        0,
+        0.5198070258884284
+      ]
+    },
+    "droppedPct": {
+      "median": 0.26666666666666666,
+      "min": 0,
+      "max": 1.8866666666666667,
+      "values": [
+        0,
+        0.26666666666666666,
+        1.8866666666666667
+      ]
+    },
+    "droppedCount": {
+      "median": 160,
+      "min": 0,
+      "max": 1132,
+      "values": [
+        0,
+        160,
+        1132
+      ]
+    },
+    "appHitRatio": {
+      "median": 92.80178663688939,
+      "min": 92.77859362726683,
+      "max": 92.91622800421115,
+      "values": [
+        92.77859362726683,
+        92.80178663688939,
+        92.91622800421115
+      ]
+    },
+    "listHitRatio": null,
+    "detailHitRatio": {
+      "median": 92.80178663688939,
+      "min": 92.77859362726683,
+      "max": 92.91622800421115,
+      "values": [
+        92.77859362726683,
+        92.80178663688939,
+        92.91622800421115
+      ]
+    },
+    "redisDiagHitRatio": {
+      "median": 92.86999999999999,
+      "min": 92.86999999999999,
+      "max": 93.02,
+      "values": [
+        92.86999999999999,
+        92.86999999999999,
+        93.02
+      ]
+    },
+    "mongoQuery": {
+      "median": 4069,
+      "min": 4034,
+      "max": 4157,
+      "values": [
+        4034,
+        4069,
+        4157
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 112,
+      "values": [
+        0,
+        0,
+        112
+      ]
+    },
+    "mongoCommand": {
+      "median": 30,
+      "min": 28,
+      "max": 30,
+      "values": [
+        28,
+        30,
+        30
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.0329,
+          "min": 0.0305,
+          "max": 0.0341,
+          "values": [
+            0.0305,
+            0.0329,
+            0.0341
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 226.5,
+          "min": 224.2,
+          "max": 227,
+          "values": [
+            224.2,
+            226.5,
+            227
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0678,
+          "min": 0.062,
+          "max": 0.0719,
+          "values": [
+            0.062,
+            0.0678,
+            0.0719
+          ]
+        },
+        "throttlePct": {
+          "median": 0.882,
+          "min": 0.728,
+          "max": 2.124,
+          "values": [
+            0.728,
+            0.882,
+            2.124
+          ]
+        },
+        "maxMemMiB": {
+          "median": 17.77,
+          "min": 17.66,
+          "max": 17.8,
+          "values": [
+            17.66,
+            17.77,
+            17.8
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.8212,
+          "min": 0.7263,
+          "max": 0.8592,
+          "values": [
+            0.7263,
+            0.8212,
+            0.8592
+          ]
+        },
+        "throttlePct": {
+          "median": 34.098,
+          "min": 13.333,
+          "max": 37.479,
+          "values": [
+            13.333,
+            34.098,
+            37.479
+          ]
+        },
+        "maxMemMiB": {
+          "median": 60.76,
+          "min": 60.19,
+          "max": 61.04,
+          "values": [
+            60.19,
+            60.76,
+            61.04
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.2145,
+          "min": 0.177,
+          "max": 0.2199,
+          "values": [
+            0.177,
+            0.2145,
+            0.2199
+          ]
+        },
+        "throttlePct": {
+          "median": 1.995,
+          "min": 0.503,
+          "max": 5.643,
+          "values": [
+            0.503,
+            1.995,
+            5.643
+          ]
+        },
+        "maxMemMiB": {
+          "median": 13.79,
+          "min": 12.18,
+          "max": 16.31,
+          "values": [
+            12.18,
+            13.79,
+            16.31
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.7108,
+          "min": 0.6158,
+          "max": 0.7538,
+          "values": [
+            0.6158,
+            0.7108,
+            0.7538
+          ]
+        },
+        "throttlePct": {
+          "median": 2.687,
+          "min": 0.669,
+          "max": 2.752,
+          "values": [
+            0.669,
+            2.687,
+            2.752
+          ]
+        },
+        "maxMemMiB": {
+          "median": 1103.87,
+          "min": 1069.06,
+          "max": 1124.35,
+          "values": [
+            1069.06,
+            1103.87,
+            1124.35
+          ]
+        }
+      }
+    },
+    "writes": 0,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 0,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 0,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "listing",
+    "rps": 50,
+    "cache": "OFF",
+    "n": 3,
+    "status": "OK",
+    "saturatedCount": 0,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 50.00833333333333,
+      "min": 50,
+      "max": 50.00833333333333,
+      "values": [
+        50,
+        50.00833333333333,
+        50.00833333333333
+      ]
+    },
+    "p50": {
+      "median": 10.839015499999999,
+      "min": 10.799851,
+      "max": 10.865556,
+      "values": [
+        10.799851,
+        10.839015499999999,
+        10.865556
+      ]
+    },
+    "p95": {
+      "median": 12.235075,
+      "min": 12.205032200000002,
+      "max": 14.807644,
+      "values": [
+        12.205032200000002,
+        12.235075,
+        14.807644
+      ]
+    },
+    "p99": {
+      "median": 14.676389,
+      "min": 14.546127340000012,
+      "max": 21.672638,
+      "values": [
+        14.546127340000012,
+        14.676389,
+        21.672638
+      ]
+    },
+    "hitP50": null,
+    "hitP95": null,
+    "missP50": {
+      "median": 10.839015499999999,
+      "min": 10.799851,
+      "max": 10.865556,
+      "values": [
+        10.799851,
+        10.839015499999999,
+        10.865556
+      ]
+    },
+    "missP95": {
+      "median": 12.235075,
+      "min": 12.205032200000002,
+      "max": 14.807644,
+      "values": [
+        12.205032200000002,
+        12.235075,
+        14.807644
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "appHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "listHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detailHitRatio": null,
+    "redisDiagHitRatio": null,
+    "mongoQuery": {
+      "median": 5903,
+      "min": 5880,
+      "max": 5906,
+      "values": [
+        5880,
+        5903,
+        5906
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "mongoCommand": {
+      "median": 5933,
+      "min": 5908,
+      "max": 5936,
+      "values": [
+        5908,
+        5933,
+        5936
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.4581,
+          "min": 0.4489,
+          "max": 0.4589,
+          "values": [
+            0.4489,
+            0.4581,
+            0.4589
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 239.3,
+          "min": 239,
+          "max": 244.1,
+          "values": [
+            239,
+            239.3,
+            244.1
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0141,
+          "min": 0.0139,
+          "max": 0.0146,
+          "values": [
+            0.0139,
+            0.0141,
+            0.0146
+          ]
+        },
+        "throttlePct": {
+          "median": 0.193,
+          "min": 0.193,
+          "max": 0.276,
+          "values": [
+            0.193,
+            0.193,
+            0.276
+          ]
+        },
+        "maxMemMiB": {
+          "median": 8.89,
+          "min": 8.82,
+          "max": 12.77,
+          "values": [
+            8.82,
+            8.89,
+            12.77
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.2051,
+          "min": 0.1965,
+          "max": 0.2104,
+          "values": [
+            0.1965,
+            0.2051,
+            0.2104
+          ]
+        },
+        "throttlePct": {
+          "median": 0.574,
+          "min": 0.415,
+          "max": 0.894,
+          "values": [
+            0.415,
+            0.574,
+            0.894
+          ]
+        },
+        "maxMemMiB": {
+          "median": 55.79,
+          "min": 55.48,
+          "max": 57.45,
+          "values": [
+            55.48,
+            55.79,
+            57.45
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.027,
+          "min": 0.0259,
+          "max": 0.0273,
+          "values": [
+            0.0259,
+            0.027,
+            0.0273
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.083,
+          "values": [
+            0,
+            0,
+            0.083
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.75,
+          "min": 9.62,
+          "max": 9.9,
+          "values": [
+            9.62,
+            9.75,
+            9.9
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.1033,
+          "min": 0.1028,
+          "max": 0.1079,
+          "values": [
+            0.1028,
+            0.1033,
+            0.1079
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 112.7,
+          "min": 112.6,
+          "max": 113.7,
+          "values": [
+            112.6,
+            112.7,
+            113.7
+          ]
+        }
+      }
+    },
+    "writes": 0,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 0,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 0,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "listing",
+    "rps": 50,
+    "cache": "ON",
+    "n": 3,
+    "status": "OK",
+    "saturatedCount": 0,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 50.00833333333333,
+      "min": 50,
+      "max": 50.00833333333333,
+      "values": [
+        50,
+        50.00833333333333,
+        50.00833333333333
+      ]
+    },
+    "p50": {
+      "median": 2.723883,
+      "min": 2.672931,
+      "max": 2.804806,
+      "values": [
+        2.672931,
+        2.723883,
+        2.804806
+      ]
+    },
+    "p95": {
+      "median": 13.4463147,
+      "min": 13.402512,
+      "max": 13.578856,
+      "values": [
+        13.402512,
+        13.4463147,
+        13.578856
+      ]
+    },
+    "p99": {
+      "median": 14.765422,
+      "min": 14.71638,
+      "max": 15.117505990000007,
+      "values": [
+        14.71638,
+        14.765422,
+        15.117505990000007
+      ]
+    },
+    "hitP50": {
+      "median": 2.688149,
+      "min": 2.645648,
+      "max": 2.7662875,
+      "values": [
+        2.645648,
+        2.688149,
+        2.7662875
+      ]
+    },
+    "hitP95": {
+      "median": 3.5719297499999993,
+      "min": 3.3648629000000008,
+      "max": 3.63066405,
+      "values": [
+        3.3648629000000008,
+        3.5719297499999993,
+        3.63066405
+      ]
+    },
+    "missP50": {
+      "median": 13.62015,
+      "min": 13.505122499999999,
+      "max": 13.755238,
+      "values": [
+        13.505122499999999,
+        13.62015,
+        13.755238
+      ]
+    },
+    "missP95": {
+      "median": 16.512408699999995,
+      "min": 15.4814185,
+      "max": 16.574417099999998,
+      "values": [
+        15.4814185,
+        16.512408699999995,
+        16.574417099999998
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "appHitRatio": {
+      "median": 91.68471921346443,
+      "min": 91,
+      "max": 91.88468588568573,
+      "values": [
+        91,
+        91.68471921346443,
+        91.88468588568573
+      ]
+    },
+    "listHitRatio": {
+      "median": 91.68471921346443,
+      "min": 91,
+      "max": 91.88468588568573,
+      "values": [
+        91,
+        91.68471921346443,
+        91.88468588568573
+      ]
+    },
+    "detailHitRatio": null,
+    "redisDiagHitRatio": {
+      "median": 45.839999999999996,
+      "min": 45.540000000000006,
+      "max": 45.98,
+      "values": [
+        45.540000000000006,
+        45.839999999999996,
+        45.98
+      ]
+    },
+    "mongoQuery": {
+      "median": 488,
+      "min": 475,
+      "max": 525,
+      "values": [
+        475,
+        488,
+        525
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 107,
+      "values": [
+        0,
+        0,
+        107
+      ]
+    },
+    "mongoCommand": {
+      "median": 517,
+      "min": 505,
+      "max": 555,
+      "values": [
+        505,
+        517,
+        555
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.0592,
+          "min": 0.058,
+          "max": 0.0639,
+          "values": [
+            0.058,
+            0.0592,
+            0.0639
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 239.3,
+          "min": 239.2,
+          "max": 239.4,
+          "values": [
+            239.2,
+            239.3,
+            239.4
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0276,
+          "min": 0.0274,
+          "max": 0.0286,
+          "values": [
+            0.0274,
+            0.0276,
+            0.0286
+          ]
+        },
+        "throttlePct": {
+          "median": 0.082,
+          "min": 0,
+          "max": 0.246,
+          "values": [
+            0,
+            0.082,
+            0.246
+          ]
+        },
+        "maxMemMiB": {
+          "median": 16.34,
+          "min": 15.96,
+          "max": 19.27,
+          "values": [
+            15.96,
+            16.34,
+            19.27
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.1234,
+          "min": 0.121,
+          "max": 0.1247,
+          "values": [
+            0.121,
+            0.1234,
+            0.1247
+          ]
+        },
+        "throttlePct": {
+          "median": 0.083,
+          "min": 0.083,
+          "max": 0.166,
+          "values": [
+            0.083,
+            0.083,
+            0.166
+          ]
+        },
+        "maxMemMiB": {
+          "median": 55.12,
+          "min": 53.24,
+          "max": 55.27,
+          "values": [
+            53.24,
+            55.12,
+            55.27
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0276,
+          "min": 0.0272,
+          "max": 0.0278,
+          "values": [
+            0.0272,
+            0.0276,
+            0.0278
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.77,
+          "min": 9.72,
+          "max": 10.04,
+          "values": [
+            9.72,
+            9.77,
+            10.04
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.1154,
+          "min": 0.1141,
+          "max": 0.1205,
+          "values": [
+            0.1141,
+            0.1154,
+            0.1205
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 113,
+          "min": 112.2,
+          "max": 114.2,
+          "values": [
+            112.2,
+            113,
+            114.2
+          ]
+        }
+      }
+    },
+    "writes": 0,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 0,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 0,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "listing",
+    "rps": 100,
+    "cache": "OFF",
+    "n": 3,
+    "status": "OK",
+    "saturatedCount": 0,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 99.86666666666666,
+      "min": 99.49166666666666,
+      "max": 100.00833333333334,
+      "values": [
+        99.49166666666666,
+        99.86666666666666,
+        100.00833333333334
+      ]
+    },
+    "p50": {
+      "median": 10.98426,
+      "min": 10.384562,
+      "max": 11.513544,
+      "values": [
+        10.384562,
+        10.98426,
+        11.513544
+      ]
+    },
+    "p95": {
+      "median": 163.3108454500002,
+      "min": 17.604628,
+      "max": 690.0994759,
+      "values": [
+        17.604628,
+        163.3108454500002,
+        690.0994759
+      ]
+    },
+    "p99": {
+      "median": 562.67870817,
+      "min": 53.59571,
+      "max": 1016.9786146400022,
+      "values": [
+        53.59571,
+        562.67870817,
+        1016.9786146400022
+      ]
+    },
+    "hitP50": null,
+    "hitP95": null,
+    "missP50": {
+      "median": 10.98426,
+      "min": 10.384562,
+      "max": 11.513544,
+      "values": [
+        10.384562,
+        10.98426,
+        11.513544
+      ]
+    },
+    "missP95": {
+      "median": 163.3108454500002,
+      "min": 17.604628,
+      "max": 690.0994759,
+      "values": [
+        17.604628,
+        163.3108454500002,
+        690.0994759
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedPct": {
+      "median": 0.14166666666666666,
+      "min": 0,
+      "max": 0.5166666666666666,
+      "values": [
+        0,
+        0.14166666666666666,
+        0.5166666666666666
+      ]
+    },
+    "droppedCount": {
+      "median": 17,
+      "min": 0,
+      "max": 62,
+      "values": [
+        0,
+        17,
+        62
+      ]
+    },
+    "appHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "listHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detailHitRatio": null,
+    "redisDiagHitRatio": null,
+    "mongoQuery": {
+      "median": 11628,
+      "min": 11594,
+      "max": 11765,
+      "values": [
+        11594,
+        11628,
+        11765
+      ]
+    },
+    "mongoUpdate": {
+      "median": 71,
+      "min": 0,
+      "max": 102,
+      "values": [
+        0,
+        71,
+        102
+      ]
+    },
+    "mongoCommand": {
+      "median": 11667,
+      "min": 11642,
+      "max": 11796,
+      "values": [
+        11642,
+        11667,
+        11796
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 1.0108,
+          "min": 0.9058,
+          "max": 1.0603,
+          "values": [
+            0.9058,
+            1.0108,
+            1.0603
+          ]
+        },
+        "throttlePct": {
+          "median": 10.714,
+          "min": 3.692,
+          "max": 25.643,
+          "values": [
+            3.692,
+            10.714,
+            25.643
+          ]
+        },
+        "maxMemMiB": {
+          "median": 243.4,
+          "min": 242.1,
+          "max": 244.1,
+          "values": [
+            242.1,
+            243.4,
+            244.1
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0168,
+          "min": 0.0142,
+          "max": 0.0196,
+          "values": [
+            0.0142,
+            0.0168,
+            0.0196
+          ]
+        },
+        "throttlePct": {
+          "median": 1.148,
+          "min": 0,
+          "max": 1.52,
+          "values": [
+            0,
+            1.148,
+            1.52
+          ]
+        },
+        "maxMemMiB": {
+          "median": 10.73,
+          "min": 8.75,
+          "max": 12.6,
+          "values": [
+            8.75,
+            10.73,
+            12.6
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.4421,
+          "min": 0.4013,
+          "max": 0.4728,
+          "values": [
+            0.4013,
+            0.4421,
+            0.4728
+          ]
+        },
+        "throttlePct": {
+          "median": 4.663,
+          "min": 3.125,
+          "max": 7.897,
+          "values": [
+            3.125,
+            4.663,
+            7.897
+          ]
+        },
+        "maxMemMiB": {
+          "median": 59.11,
+          "min": 58,
+          "max": 60.8,
+          "values": [
+            58,
+            59.11,
+            60.8
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0526,
+          "min": 0.0495,
+          "max": 0.0531,
+          "values": [
+            0.0495,
+            0.0526,
+            0.0531
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.084,
+          "values": [
+            0,
+            0,
+            0.084
+          ]
+        },
+        "maxMemMiB": {
+          "median": 10.76,
+          "min": 10.07,
+          "max": 11.03,
+          "values": [
+            10.07,
+            10.76,
+            11.03
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.2019,
+          "min": 0.1733,
+          "max": 0.2041,
+          "values": [
+            0.1733,
+            0.2019,
+            0.2041
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 227.2,
+          "min": 201.7,
+          "max": 307.8,
+          "values": [
+            201.7,
+            227.2,
+            307.8
+          ]
+        }
+      }
+    },
+    "writes": 0,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 0,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 0,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "listing",
+    "rps": 100,
+    "cache": "ON",
+    "n": 3,
+    "status": "INVALID",
+    "saturatedCount": 1,
+    "invalidCount": 1,
+    "achievedRps": {
+      "median": 100.00833333333334,
+      "min": 84.04166666666667,
+      "max": 100.00833333333334,
+      "values": [
+        84.04166666666667,
+        100.00833333333334,
+        100.00833333333334
+      ]
+    },
+    "p50": {
+      "median": 2.576815,
+      "min": 2.57556,
+      "max": 3.07134,
+      "values": [
+        2.57556,
+        2.576815,
+        3.07134
+      ]
+    },
+    "p95": {
+      "median": 4.707007,
+      "min": 4.633027,
+      "max": 2689.2942589999993,
+      "values": [
+        4.633027,
+        4.707007,
+        2689.2942589999993
+      ]
+    },
+    "p99": {
+      "median": 14.40075,
+      "min": 13.784109,
+      "max": 5044.3523366399995,
+      "values": [
+        13.784109,
+        14.40075,
+        5044.3523366399995
+      ]
+    },
+    "hitP50": {
+      "median": 2.5625530000000003,
+      "min": 2.560369,
+      "max": 3.006018,
+      "values": [
+        2.560369,
+        2.5625530000000003,
+        3.006018
+      ]
+    },
+    "hitP95": {
+      "median": 3.5885107999999994,
+      "min": 3.4387388,
+      "max": 1835.567884399995,
+      "values": [
+        3.4387388,
+        3.5885107999999994,
+        1835.567884399995
+      ]
+    },
+    "missP50": {
+      "median": 13.511537,
+      "min": 13.081725,
+      "max": 14.6140395,
+      "values": [
+        13.081725,
+        13.511537,
+        14.6140395
+      ]
+    },
+    "missP95": {
+      "median": 16.820865400000002,
+      "min": 15.562942,
+      "max": 3735.35079675,
+      "values": [
+        15.562942,
+        16.820865400000002,
+        3735.35079675
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 2.8953891918691124,
+      "values": [
+        0,
+        0,
+        2.8953891918691124
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 15.966666666666669,
+      "values": [
+        0,
+        0,
+        15.966666666666669
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 1916,
+      "values": [
+        0,
+        0,
+        1916
+      ]
+    },
+    "appHitRatio": {
+      "median": 95.75206780353314,
+      "min": 95.72535622031498,
+      "max": 95.90867427714358,
+      "values": [
+        95.72535622031498,
+        95.75206780353314,
+        95.90867427714358
+      ]
+    },
+    "listHitRatio": {
+      "median": 95.75206780353314,
+      "min": 95.72535622031498,
+      "max": 95.90867427714358,
+      "values": [
+        95.72535622031498,
+        95.75206780353314,
+        95.90867427714358
+      ]
+    },
+    "detailHitRatio": null,
+    "redisDiagHitRatio": {
+      "median": 47.92,
+      "min": 47.85,
+      "max": 47.97,
+      "values": [
+        47.85,
+        47.92,
+        47.97
+      ]
+    },
+    "mongoQuery": {
+      "median": 472,
+      "min": 424,
+      "max": 485,
+      "values": [
+        424,
+        472,
+        485
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 29,
+      "values": [
+        0,
+        0,
+        29
+      ]
+    },
+    "mongoCommand": {
+      "median": 503,
+      "min": 456,
+      "max": 513,
+      "values": [
+        456,
+        503,
+        513
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.0592,
+          "min": 0.0562,
+          "max": 0.1961,
+          "values": [
+            0.0562,
+            0.0592,
+            0.1961
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 5.733,
+          "values": [
+            0,
+            0,
+            5.733
+          ]
+        },
+        "maxMemMiB": {
+          "median": 239.9,
+          "min": 239.2,
+          "max": 240,
+          "values": [
+            239.2,
+            239.9,
+            240
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0396,
+          "min": 0.0385,
+          "max": 0.0926,
+          "values": [
+            0.0385,
+            0.0396,
+            0.0926
+          ]
+        },
+        "throttlePct": {
+          "median": 0.164,
+          "min": 0,
+          "max": 7.637,
+          "values": [
+            0,
+            0.164,
+            7.637
+          ]
+        },
+        "maxMemMiB": {
+          "median": 18,
+          "min": 17.96,
+          "max": 18.91,
+          "values": [
+            17.96,
+            18,
+            18.91
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.2021,
+          "min": 0.1993,
+          "max": 0.4466,
+          "values": [
+            0.1993,
+            0.2021,
+            0.4466
+          ]
+        },
+        "throttlePct": {
+          "median": 0.499,
+          "min": 0.248,
+          "max": 16.939,
+          "values": [
+            0.248,
+            0.499,
+            16.939
+          ]
+        },
+        "maxMemMiB": {
+          "median": 54.09,
+          "min": 53.46,
+          "max": 56.36,
+          "values": [
+            53.46,
+            54.09,
+            56.36
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0531,
+          "min": 0.0526,
+          "max": 0.1197,
+          "values": [
+            0.0526,
+            0.0531,
+            0.1197
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 4.595,
+          "values": [
+            0,
+            0,
+            4.595
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.97,
+          "min": 9.88,
+          "max": 12.41,
+          "values": [
+            9.88,
+            9.97,
+            12.41
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.2051,
+          "min": 0.1989,
+          "max": 0.6172,
+          "values": [
+            0.1989,
+            0.2051,
+            0.6172
+          ]
+        },
+        "throttlePct": {
+          "median": 0.084,
+          "min": 0,
+          "max": 10.544,
+          "values": [
+            0,
+            0.084,
+            10.544
+          ]
+        },
+        "maxMemMiB": {
+          "median": 202.8,
+          "min": 201.6,
+          "max": 345.4,
+          "values": [
+            201.6,
+            202.8,
+            345.4
+          ]
+        }
+      }
+    },
+    "writes": 0,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 0,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 0,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "listing",
+    "rps": 250,
+    "cache": "OFF",
+    "n": 3,
+    "status": "SATURATED",
+    "saturatedCount": 3,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 118.09166666666667,
+      "min": 117.95,
+      "max": 119.50833333333334,
+      "values": [
+        117.95,
+        118.09166666666667,
+        119.50833333333334
+      ]
+    },
+    "p50": {
+      "median": 3106.060884,
+      "min": 3067.803455,
+      "max": 3110.7130675,
+      "values": [
+        3067.803455,
+        3106.060884,
+        3110.7130675
+      ]
+    },
+    "p95": {
+      "median": 3693.182671,
+      "min": 3654.5933451499995,
+      "max": 3734.7876775,
+      "values": [
+        3654.5933451499995,
+        3693.182671,
+        3734.7876775
+      ]
+    },
+    "p99": {
+      "median": 4117.2378186099995,
+      "min": 4114.090850899997,
+      "max": 4185.921749800001,
+      "values": [
+        4114.090850899997,
+        4117.2378186099995,
+        4185.921749800001
+      ]
+    },
+    "hitP50": null,
+    "hitP95": null,
+    "missP50": {
+      "median": 3106.060884,
+      "min": 3067.79686,
+      "max": 3110.7130675,
+      "values": [
+        3067.79686,
+        3106.060884,
+        3110.7130675
+      ]
+    },
+    "missP95": {
+      "median": 3692.8809387,
+      "min": 3654.5933451499995,
+      "max": 3734.7876775,
+      "values": [
+        3654.5933451499995,
+        3692.8809387,
+        3734.7876775
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0.013946028868279758,
+      "values": [
+        0,
+        0,
+        0.013946028868279758
+      ]
+    },
+    "droppedPct": {
+      "median": 52.76333333333333,
+      "min": 52.2,
+      "max": 52.82,
+      "values": [
+        52.2,
+        52.76333333333333,
+        52.82
+      ]
+    },
+    "droppedCount": {
+      "median": 15829,
+      "min": 15660,
+      "max": 15846,
+      "values": [
+        15660,
+        15829,
+        15846
+      ]
+    },
+    "appHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "listHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detailHitRatio": null,
+    "redisDiagHitRatio": null,
+    "mongoQuery": {
+      "median": 13902,
+      "min": 13869,
+      "max": 13923,
+      "values": [
+        13869,
+        13902,
+        13923
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 110,
+      "values": [
+        0,
+        0,
+        110
+      ]
+    },
+    "mongoCommand": {
+      "median": 13932,
+      "min": 13900,
+      "max": 13949,
+      "values": [
+        13900,
+        13932,
+        13949
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 1.4252,
+          "min": 1.4241,
+          "max": 1.4327,
+          "values": [
+            1.4241,
+            1.4252,
+            1.4327
+          ]
+        },
+        "throttlePct": {
+          "median": 98.213,
+          "min": 97.814,
+          "max": 98.997,
+          "values": [
+            97.814,
+            98.213,
+            98.997
+          ]
+        },
+        "maxMemMiB": {
+          "median": 243.7,
+          "min": 243.4,
+          "max": 244.4,
+          "values": [
+            243.4,
+            243.7,
+            244.4
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0148,
+          "min": 0.0145,
+          "max": 0.0152,
+          "values": [
+            0.0145,
+            0.0148,
+            0.0152
+          ]
+        },
+        "throttlePct": {
+          "median": 0.28,
+          "min": 0.199,
+          "max": 0.469,
+          "values": [
+            0.199,
+            0.28,
+            0.469
+          ]
+        },
+        "maxMemMiB": {
+          "median": 12.52,
+          "min": 9,
+          "max": 12.68,
+          "values": [
+            9,
+            12.52,
+            12.68
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.6198,
+          "min": 0.6157,
+          "max": 0.6204,
+          "values": [
+            0.6157,
+            0.6198,
+            0.6204
+          ]
+        },
+        "throttlePct": {
+          "median": 21.266,
+          "min": 20.468,
+          "max": 22.588,
+          "values": [
+            20.468,
+            21.266,
+            22.588
+          ]
+        },
+        "maxMemMiB": {
+          "median": 88.53,
+          "min": 88.26,
+          "max": 89.68,
+          "values": [
+            88.26,
+            88.53,
+            89.68
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0475,
+          "min": 0.0471,
+          "max": 0.0477,
+          "values": [
+            0.0471,
+            0.0475,
+            0.0477
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 18.09,
+          "min": 18.04,
+          "max": 18.3,
+          "values": [
+            18.04,
+            18.09,
+            18.3
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.2441,
+          "min": 0.2376,
+          "max": 0.2492,
+          "values": [
+            0.2376,
+            0.2441,
+            0.2492
+          ]
+        },
+        "throttlePct": {
+          "median": 0.083,
+          "min": 0,
+          "max": 0.083,
+          "values": [
+            0,
+            0.083,
+            0.083
+          ]
+        },
+        "maxMemMiB": {
+          "median": 1134.59,
+          "min": 1087.49,
+          "max": 1139.71,
+          "values": [
+            1087.49,
+            1134.59,
+            1139.71
+          ]
+        }
+      }
+    },
+    "writes": 0,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 0,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 0,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "listing",
+    "rps": 250,
+    "cache": "ON",
+    "n": 3,
+    "status": "SATURATED",
+    "saturatedCount": 1,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 250.00833333333333,
+      "min": 239.61666666666667,
+      "max": 250.00833333333333,
+      "values": [
+        239.61666666666667,
+        250.00833333333333,
+        250.00833333333333
+      ]
+    },
+    "p50": {
+      "median": 2.177055,
+      "min": 2.161571,
+      "max": 2.2171865000000004,
+      "values": [
+        2.161571,
+        2.177055,
+        2.2171865000000004
+      ]
+    },
+    "p95": {
+      "median": 4.210747,
+      "min": 3.752011,
+      "max": 152.40148469999917,
+      "values": [
+        3.752011,
+        4.210747,
+        152.40148469999917
+      ]
+    },
+    "p99": {
+      "median": 26.040405,
+      "min": 15.520855,
+      "max": 889.133633040003,
+      "values": [
+        15.520855,
+        26.040405,
+        889.133633040003
+      ]
+    },
+    "hitP50": {
+      "median": 2.17599,
+      "min": 2.160191,
+      "max": 2.214508,
+      "values": [
+        2.160191,
+        2.17599,
+        2.214508
+      ]
+    },
+    "hitP95": {
+      "median": 3.7624278499999986,
+      "min": 3.489271199999998,
+      "max": 147.32258079999968,
+      "values": [
+        3.489271199999998,
+        3.7624278499999986,
+        147.32258079999968
+      ]
+    },
+    "missP50": {
+      "median": 12.502519,
+      "min": 12.466432000000001,
+      "max": 13.045885,
+      "values": [
+        12.466432000000001,
+        12.502519,
+        13.045885
+      ]
+    },
+    "missP95": {
+      "median": 26.586148199999993,
+      "min": 22.015406449999993,
+      "max": 27.491015399999988,
+      "values": [
+        22.015406449999993,
+        26.586148199999993,
+        27.491015399999988
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0.13215552618766083,
+      "values": [
+        0,
+        0,
+        0.13215552618766083
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 4.153333333333333,
+      "values": [
+        0,
+        0,
+        4.153333333333333
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 1246,
+      "values": [
+        0,
+        0,
+        1246
+      ]
+    },
+    "appHitRatio": {
+      "median": 99.2721827552584,
+      "min": 99.24335855471485,
+      "max": 99.30668977700743,
+      "values": [
+        99.24335855471485,
+        99.2721827552584,
+        99.30668977700743
+      ]
+    },
+    "listHitRatio": {
+      "median": 99.2721827552584,
+      "min": 99.24335855471485,
+      "max": 99.30668977700743,
+      "values": [
+        99.24335855471485,
+        99.2721827552584,
+        99.30668977700743
+      ]
+    },
+    "detailHitRatio": null,
+    "redisDiagHitRatio": {
+      "median": 49.66,
+      "min": 49.65,
+      "max": 49.669999999999995,
+      "values": [
+        49.65,
+        49.66,
+        49.669999999999995
+      ]
+    },
+    "mongoQuery": {
+      "median": 196,
+      "min": 186,
+      "max": 196,
+      "values": [
+        186,
+        196,
+        196
+      ]
+    },
+    "mongoUpdate": {
+      "median": 110,
+      "min": 0,
+      "max": 110,
+      "values": [
+        0,
+        110,
+        110
+      ]
+    },
+    "mongoCommand": {
+      "median": 224,
+      "min": 215,
+      "max": 236,
+      "values": [
+        215,
+        224,
+        236
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.0331,
+          "min": 0.0288,
+          "max": 0.0422,
+          "values": [
+            0.0288,
+            0.0331,
+            0.0422
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.133,
+          "values": [
+            0,
+            0,
+            0.133
+          ]
+        },
+        "maxMemMiB": {
+          "median": 238.6,
+          "min": 238.6,
+          "max": 240.3,
+          "values": [
+            238.6,
+            238.6,
+            240.3
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0653,
+          "min": 0.065,
+          "max": 0.0794,
+          "values": [
+            0.065,
+            0.0653,
+            0.0794
+          ]
+        },
+        "throttlePct": {
+          "median": 0.163,
+          "min": 0.163,
+          "max": 1.796,
+          "values": [
+            0.163,
+            0.163,
+            1.796
+          ]
+        },
+        "maxMemMiB": {
+          "median": 19.19,
+          "min": 18.75,
+          "max": 21.45,
+          "values": [
+            18.75,
+            19.19,
+            21.45
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.4096,
+          "min": 0.4083,
+          "max": 0.5047,
+          "values": [
+            0.4083,
+            0.4096,
+            0.5047
+          ]
+        },
+        "throttlePct": {
+          "median": 3.143,
+          "min": 3.128,
+          "max": 11.697,
+          "values": [
+            3.128,
+            3.143,
+            11.697
+          ]
+        },
+        "maxMemMiB": {
+          "median": 57.06,
+          "min": 55.47,
+          "max": 57.66,
+          "values": [
+            55.47,
+            57.06,
+            57.66
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.1103,
+          "min": 0.109,
+          "max": 0.1398,
+          "values": [
+            0.109,
+            0.1103,
+            0.1398
+          ]
+        },
+        "throttlePct": {
+          "median": 0.083,
+          "min": 0,
+          "max": 2,
+          "values": [
+            0,
+            0.083,
+            2
+          ]
+        },
+        "maxMemMiB": {
+          "median": 10.76,
+          "min": 10.66,
+          "max": 11.99,
+          "values": [
+            10.66,
+            10.76,
+            11.99
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.4108,
+          "min": 0.4098,
+          "max": 0.54,
+          "values": [
+            0.4098,
+            0.4108,
+            0.54
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 2.929,
+          "values": [
+            0,
+            0,
+            2.929
+          ]
+        },
+        "maxMemMiB": {
+          "median": 454.7,
+          "min": 454.1,
+          "max": 465.2,
+          "values": [
+            454.1,
+            454.7,
+            465.2
+          ]
+        }
+      }
+    },
+    "writes": 0,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 0,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 0,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "mixed-0.1",
+    "rps": 100,
+    "cache": "OFF",
+    "n": 3,
+    "status": "SATURATED",
+    "saturatedCount": 1,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 100,
+      "min": 98.84166666666667,
+      "max": 100.00833333333334,
+      "values": [
+        98.84166666666667,
+        100,
+        100.00833333333334
+      ]
+    },
+    "p50": {
+      "median": 10.041453,
+      "min": 10.021105,
+      "max": 11.296985,
+      "values": [
+        10.021105,
+        10.041453,
+        11.296985
+      ]
+    },
+    "p95": {
+      "median": 27.333559,
+      "min": 17.38188144999999,
+      "max": 352.293753,
+      "values": [
+        17.38188144999999,
+        27.333559,
+        352.293753
+      ]
+    },
+    "p99": {
+      "median": 101.899092,
+      "min": 47.3854971500001,
+      "max": 946.9816493999996,
+      "values": [
+        47.3854971500001,
+        101.899092,
+        946.9816493999996
+      ]
+    },
+    "hitP50": null,
+    "hitP95": null,
+    "missP50": {
+      "median": 10.041813,
+      "min": 10.018492,
+      "max": 11.32133,
+      "values": [
+        10.018492,
+        10.041813,
+        11.32133
+      ]
+    },
+    "missP95": {
+      "median": 27.323806599999994,
+      "min": 17.38848175,
+      "max": 346.69750999999997,
+      "values": [
+        17.38848175,
+        27.323806599999994,
+        346.69750999999997
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0.11803389258915774,
+      "values": [
+        0,
+        0,
+        0.11803389258915774
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 1.1666666666666667,
+      "values": [
+        0,
+        0,
+        1.1666666666666667
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 140,
+      "values": [
+        0,
+        0,
+        140
+      ]
+    },
+    "appHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "listHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detailHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "redisDiagHitRatio": null,
+    "mongoQuery": {
+      "median": 11741,
+      "min": 11584,
+      "max": 11742,
+      "values": [
+        11584,
+        11741,
+        11742
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 45,
+      "values": [
+        0,
+        0,
+        45
+      ]
+    },
+    "mongoCommand": {
+      "median": 5992,
+      "min": 5944,
+      "max": 6043,
+      "values": [
+        5944,
+        5992,
+        6043
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.5868,
+          "min": 0.5813,
+          "max": 0.5969,
+          "values": [
+            0.5813,
+            0.5868,
+            0.5969
+          ]
+        },
+        "throttlePct": {
+          "median": 3.199,
+          "min": 0.163,
+          "max": 5.057,
+          "values": [
+            0.163,
+            3.199,
+            5.057
+          ]
+        },
+        "maxMemMiB": {
+          "median": 225.4,
+          "min": 225,
+          "max": 228.9,
+          "values": [
+            225,
+            225.4,
+            228.9
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0181,
+          "min": 0.0177,
+          "max": 0.0183,
+          "values": [
+            0.0177,
+            0.0181,
+            0.0183
+          ]
+        },
+        "throttlePct": {
+          "median": 0.894,
+          "min": 0.784,
+          "max": 1.997,
+          "values": [
+            0.784,
+            0.894,
+            1.997
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.2,
+          "min": 9.05,
+          "max": 12.81,
+          "values": [
+            9.05,
+            9.2,
+            12.81
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.3938,
+          "min": 0.3881,
+          "max": 0.3989,
+          "values": [
+            0.3881,
+            0.3938,
+            0.3989
+          ]
+        },
+        "throttlePct": {
+          "median": 3.133,
+          "min": 2.963,
+          "max": 7.015,
+          "values": [
+            2.963,
+            3.133,
+            7.015
+          ]
+        },
+        "maxMemMiB": {
+          "median": 60.18,
+          "min": 59.95,
+          "max": 60.26,
+          "values": [
+            59.95,
+            60.18,
+            60.26
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0511,
+          "min": 0.0509,
+          "max": 0.0516,
+          "values": [
+            0.0509,
+            0.0511,
+            0.0516
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.332,
+          "values": [
+            0,
+            0,
+            0.332
+          ]
+        },
+        "maxMemMiB": {
+          "median": 10.18,
+          "min": 10.03,
+          "max": 11.14,
+          "values": [
+            10.03,
+            10.18,
+            11.14
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.2231,
+          "min": 0.2167,
+          "max": 0.2293,
+          "values": [
+            0.2167,
+            0.2231,
+            0.2293
+          ]
+        },
+        "throttlePct": {
+          "median": 0.084,
+          "min": 0,
+          "max": 0.249,
+          "values": [
+            0,
+            0.084,
+            0.249
+          ]
+        },
+        "maxMemMiB": {
+          "median": 278.1,
+          "min": 276.6,
+          "max": 311.5,
+          "values": [
+            276.6,
+            278.1,
+            311.5
+          ]
+        }
+      }
+    },
+    "writes": 34,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 34,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 34,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "mixed-0.1",
+    "rps": 100,
+    "cache": "ON",
+    "n": 3,
+    "status": "OK",
+    "saturatedCount": 0,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 100.00833333333334,
+      "min": 100,
+      "max": 100.00833333333334,
+      "values": [
+        100,
+        100.00833333333334,
+        100.00833333333334
+      ]
+    },
+    "p50": {
+      "median": 2.582303,
+      "min": 2.535497,
+      "max": 2.823931,
+      "values": [
+        2.535497,
+        2.582303,
+        2.823931
+      ]
+    },
+    "p95": {
+      "median": 13.421379,
+      "min": 13.033719,
+      "max": 15.68633145,
+      "values": [
+        13.033719,
+        13.421379,
+        15.68633145
+      ]
+    },
+    "p99": {
+      "median": 18.897614,
+      "min": 14.945286,
+      "max": 23.303665120000005,
+      "values": [
+        14.945286,
+        18.897614,
+        23.303665120000005
+      ]
+    },
+    "hitP50": {
+      "median": 2.447756,
+      "min": 2.40998,
+      "max": 2.629692,
+      "values": [
+        2.40998,
+        2.447756,
+        2.629692
+      ]
+    },
+    "hitP95": {
+      "median": 3.9322364,
+      "min": 3.5495497499999997,
+      "max": 4.270559899999999,
+      "values": [
+        3.5495497499999997,
+        3.9322364,
+        4.270559899999999
+      ]
+    },
+    "missP50": {
+      "median": 11.906011,
+      "min": 11.863843,
+      "max": 12.724782,
+      "values": [
+        11.863843,
+        11.906011,
+        12.724782
+      ]
+    },
+    "missP95": {
+      "median": 17.79056489999997,
+      "min": 14.805850599999998,
+      "max": 20.642418499999998,
+      "values": [
+        14.805850599999998,
+        17.79056489999997,
+        20.642418499999998
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "appHitRatio": {
+      "median": 80.20016680567139,
+      "min": 79.05055898548306,
+      "max": 80.86224149432955,
+      "values": [
+        79.05055898548306,
+        80.20016680567139,
+        80.86224149432955
+      ]
+    },
+    "listHitRatio": {
+      "median": 77.86980288222627,
+      "min": 76.52464494569757,
+      "max": 79.19972986662165,
+      "values": [
+        76.52464494569757,
+        77.86980288222627,
+        79.19972986662165
+      ]
+    },
+    "detailHitRatio": {
+      "median": 82.48475860932608,
+      "min": 81.56973837693717,
+      "max": 82.56341340500587,
+      "values": [
+        81.56973837693717,
+        82.48475860932608,
+        82.56341340500587
+      ]
+    },
+    "redisDiagHitRatio": {
+      "median": 86.75,
+      "min": 85.87,
+      "max": 87.12,
+      "values": [
+        85.87,
+        86.75,
+        87.12
+      ]
+    },
+    "mongoQuery": {
+      "median": 2347,
+      "min": 2245,
+      "max": 2481,
+      "values": [
+        2245,
+        2347,
+        2481
+      ]
+    },
+    "mongoUpdate": {
+      "median": 26,
+      "min": 0,
+      "max": 42,
+      "values": [
+        0,
+        26,
+        42
+      ]
+    },
+    "mongoCommand": {
+      "median": 1363,
+      "min": 1251,
+      "max": 1433,
+      "values": [
+        1251,
+        1363,
+        1433
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.1602,
+          "min": 0.1341,
+          "max": 0.1691,
+          "values": [
+            0.1341,
+            0.1602,
+            0.1691
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 228,
+          "min": 224.8,
+          "max": 352.7,
+          "values": [
+            224.8,
+            228,
+            352.7
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0381,
+          "min": 0.0352,
+          "max": 0.0421,
+          "values": [
+            0.0352,
+            0.0381,
+            0.0421
+          ]
+        },
+        "throttlePct": {
+          "median": 0.406,
+          "min": 0.08,
+          "max": 0.969,
+          "values": [
+            0.08,
+            0.406,
+            0.969
+          ]
+        },
+        "maxMemMiB": {
+          "median": 28.99,
+          "min": 27.5,
+          "max": 29.42,
+          "values": [
+            27.5,
+            28.99,
+            29.42
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.2436,
+          "min": 0.219,
+          "max": 0.271,
+          "values": [
+            0.219,
+            0.2436,
+            0.271
+          ]
+        },
+        "throttlePct": {
+          "median": 1.238,
+          "min": 0.74,
+          "max": 1.404,
+          "values": [
+            0.74,
+            1.238,
+            1.404
+          ]
+        },
+        "maxMemMiB": {
+          "median": 58.64,
+          "min": 57.42,
+          "max": 58.69,
+          "values": [
+            57.42,
+            58.64,
+            58.69
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0459,
+          "min": 0.0438,
+          "max": 0.0493,
+          "values": [
+            0.0438,
+            0.0459,
+            0.0493
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.084,
+          "values": [
+            0,
+            0,
+            0.084
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.99,
+          "min": 9.97,
+          "max": 10,
+          "values": [
+            9.97,
+            9.99,
+            10
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.1965,
+          "min": 0.1866,
+          "max": 0.2123,
+          "values": [
+            0.1866,
+            0.1965,
+            0.2123
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.084,
+          "values": [
+            0,
+            0,
+            0.084
+          ]
+        },
+        "maxMemMiB": {
+          "median": 281.2,
+          "min": 277.6,
+          "max": 281.3,
+          "values": [
+            277.6,
+            281.2,
+            281.3
+          ]
+        }
+      }
+    },
+    "writes": 34,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 34,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 34,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "mixed-0.1",
+    "rps": 175,
+    "cache": "OFF",
+    "n": 3,
+    "status": "SATURATED",
+    "saturatedCount": 1,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 173.58333333333334,
+      "min": 171.83333333333334,
+      "max": 175.00833333333333,
+      "values": [
+        171.83333333333334,
+        173.58333333333334,
+        175.00833333333333
+      ]
+    },
+    "p50": {
+      "median": 11.032778,
+      "min": 9.775771,
+      "max": 32.786431,
+      "values": [
+        9.775771,
+        11.032778,
+        32.786431
+      ]
+    },
+    "p95": {
+      "median": 771.1653119499999,
+      "min": 19.249887,
+      "max": 981.4707081500001,
+      "values": [
+        19.249887,
+        771.1653119499999,
+        981.4707081500001
+      ]
+    },
+    "p99": {
+      "median": 1345.1295888099996,
+      "min": 62.878326,
+      "max": 2144.1606836000005,
+      "values": [
+        62.878326,
+        1345.1295888099996,
+        2144.1606836000005
+      ]
+    },
+    "hitP50": null,
+    "hitP95": null,
+    "missP50": {
+      "median": 11.032119,
+      "min": 9.776359,
+      "max": 31.3344775,
+      "values": [
+        9.776359,
+        11.032119,
+        31.3344775
+      ]
+    },
+    "missP95": {
+      "median": 771.6602467999975,
+      "min": 19.257321149999893,
+      "max": 938.6234818999999,
+      "values": [
+        19.257321149999893,
+        771.6602467999975,
+        938.6234818999999
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0.5528612997090203,
+      "values": [
+        0,
+        0,
+        0.5528612997090203
+      ]
+    },
+    "droppedPct": {
+      "median": 0.8142857142857143,
+      "min": 0,
+      "max": 1.8095238095238095,
+      "values": [
+        0,
+        0.8142857142857143,
+        1.8095238095238095
+      ]
+    },
+    "droppedCount": {
+      "median": 171,
+      "min": 0,
+      "max": 380,
+      "values": [
+        0,
+        171,
+        380
+      ]
+    },
+    "appHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "listHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detailHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "redisDiagHitRatio": null,
+    "mongoQuery": {
+      "median": 20325,
+      "min": 20177,
+      "max": 20509,
+      "values": [
+        20177,
+        20325,
+        20509
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 100,
+      "values": [
+        0,
+        0,
+        100
+      ]
+    },
+    "mongoCommand": {
+      "median": 10230,
+      "min": 10082,
+      "max": 10298,
+      "values": [
+        10082,
+        10230,
+        10298
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 1.0197,
+          "min": 0.8331,
+          "max": 1.1194,
+          "values": [
+            0.8331,
+            1.0197,
+            1.1194
+          ]
+        },
+        "throttlePct": {
+          "median": 22.951,
+          "min": 2.944,
+          "max": 41.439,
+          "values": [
+            2.944,
+            22.951,
+            41.439
+          ]
+        },
+        "maxMemMiB": {
+          "median": 243.8,
+          "min": 238.9,
+          "max": 244,
+          "values": [
+            238.9,
+            243.8,
+            244
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0193,
+          "min": 0.0146,
+          "max": 0.0232,
+          "values": [
+            0.0146,
+            0.0193,
+            0.0232
+          ]
+        },
+        "throttlePct": {
+          "median": 1.367,
+          "min": 0.33,
+          "max": 2.259,
+          "values": [
+            0.33,
+            1.367,
+            2.259
+          ]
+        },
+        "maxMemMiB": {
+          "median": 10.59,
+          "min": 9.26,
+          "max": 12.26,
+          "values": [
+            9.26,
+            10.59,
+            12.26
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.6625,
+          "min": 0.5508,
+          "max": 0.7938,
+          "values": [
+            0.5508,
+            0.6625,
+            0.7938
+          ]
+        },
+        "throttlePct": {
+          "median": 17.551,
+          "min": 6.008,
+          "max": 44.693,
+          "values": [
+            6.008,
+            17.551,
+            44.693
+          ]
+        },
+        "maxMemMiB": {
+          "median": 68.78,
+          "min": 61.59,
+          "max": 69.14,
+          "values": [
+            61.59,
+            68.78,
+            69.14
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0813,
+          "min": 0.0733,
+          "max": 0.085,
+          "values": [
+            0.0733,
+            0.0813,
+            0.085
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 12.9,
+          "min": 10.46,
+          "max": 13.22,
+          "values": [
+            10.46,
+            12.9,
+            13.22
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.3466,
+          "min": 0.2911,
+          "max": 0.402,
+          "values": [
+            0.2911,
+            0.3466,
+            0.402
+          ]
+        },
+        "throttlePct": {
+          "median": 0.335,
+          "min": 0,
+          "max": 0.674,
+          "values": [
+            0,
+            0.335,
+            0.674
+          ]
+        },
+        "maxMemMiB": {
+          "median": 593.9,
+          "min": 456.6,
+          "max": 761.2,
+          "values": [
+            456.6,
+            593.9,
+            761.2
+          ]
+        }
+      }
+    },
+    "writes": 66,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 66,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 66,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "mixed-0.1",
+    "rps": 175,
+    "cache": "ON",
+    "n": 3,
+    "status": "OK",
+    "saturatedCount": 0,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 175.00833333333333,
+      "min": 175,
+      "max": 175.00833333333333,
+      "values": [
+        175,
+        175.00833333333333,
+        175.00833333333333
+      ]
+    },
+    "p50": {
+      "median": 2.2822905,
+      "min": 2.253176,
+      "max": 2.336883,
+      "values": [
+        2.253176,
+        2.2822905,
+        2.336883
+      ]
+    },
+    "p95": {
+      "median": 12.4324362,
+      "min": 12.187942,
+      "max": 13.156211,
+      "values": [
+        12.187942,
+        12.4324362,
+        13.156211
+      ]
+    },
+    "p99": {
+      "median": 22.140822809999907,
+      "min": 21.75365,
+      "max": 31.788414,
+      "values": [
+        21.75365,
+        22.140822809999907,
+        31.788414
+      ]
+    },
+    "hitP50": {
+      "median": 2.200675,
+      "min": 2.168294,
+      "max": 2.2331445,
+      "values": [
+        2.168294,
+        2.200675,
+        2.2331445
+      ]
+    },
+    "hitP95": {
+      "median": 3.8596839,
+      "min": 3.5669117999999997,
+      "max": 4.572329349999999,
+      "values": [
+        3.5669117999999997,
+        3.8596839,
+        4.572329349999999
+      ]
+    },
+    "missP50": {
+      "median": 11.387814,
+      "min": 11.225012,
+      "max": 11.4864485,
+      "values": [
+        11.225012,
+        11.387814,
+        11.4864485
+      ]
+    },
+    "missP95": {
+      "median": 18.046394,
+      "min": 16.491316399999995,
+      "max": 19.3568475,
+      "values": [
+        16.491316399999995,
+        18.046394,
+        19.3568475
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "appHitRatio": {
+      "median": 81.29050705299275,
+      "min": 80.39187643020595,
+      "max": 81.50495615707204,
+      "values": [
+        80.39187643020595,
+        81.29050705299275,
+        81.50495615707204
+      ]
+    },
+    "listHitRatio": {
+      "median": 79.23481587757054,
+      "min": 77.81371896108838,
+      "max": 79.45492662473794,
+      "values": [
+        77.81371896108838,
+        79.23481587757054,
+        79.45492662473794
+      ]
+    },
+    "detailHitRatio": {
+      "median": 83.33175040364706,
+      "min": 82.98136645962732,
+      "max": 83.55576739752145,
+      "values": [
+        82.98136645962732,
+        83.33175040364706,
+        83.55576739752145
+      ]
+    },
+    "redisDiagHitRatio": {
+      "median": 87.42999999999999,
+      "min": 86.79,
+      "max": 87.6,
+      "values": [
+        86.79,
+        87.42999999999999,
+        87.6
+      ]
+    },
+    "mongoQuery": {
+      "median": 3882,
+      "min": 3794,
+      "max": 4088,
+      "values": [
+        3794,
+        3882,
+        4088
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 124,
+      "values": [
+        0,
+        0,
+        124
+      ]
+    },
+    "mongoCommand": {
+      "median": 2196,
+      "min": 2153,
+      "max": 2382,
+      "values": [
+        2153,
+        2196,
+        2382
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.2226,
+          "min": 0.2192,
+          "max": 0.2277,
+          "values": [
+            0.2192,
+            0.2226,
+            0.2277
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.082,
+          "values": [
+            0,
+            0,
+            0.082
+          ]
+        },
+        "maxMemMiB": {
+          "median": 239,
+          "min": 238.8,
+          "max": 239.8,
+          "values": [
+            238.8,
+            239,
+            239.8
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0492,
+          "min": 0.048,
+          "max": 0.0511,
+          "values": [
+            0.048,
+            0.0492,
+            0.0511
+          ]
+        },
+        "throttlePct": {
+          "median": 0.326,
+          "min": 0.317,
+          "max": 0.407,
+          "values": [
+            0.317,
+            0.326,
+            0.407
+          ]
+        },
+        "maxMemMiB": {
+          "median": 41.66,
+          "min": 40.12,
+          "max": 41.68,
+          "values": [
+            40.12,
+            41.66,
+            41.68
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.3777,
+          "min": 0.3577,
+          "max": 0.3923,
+          "values": [
+            0.3577,
+            0.3777,
+            0.3923
+          ]
+        },
+        "throttlePct": {
+          "median": 3.138,
+          "min": 2.917,
+          "max": 3.22,
+          "values": [
+            2.917,
+            3.138,
+            3.22
+          ]
+        },
+        "maxMemMiB": {
+          "median": 58.95,
+          "min": 58.9,
+          "max": 60.13,
+          "values": [
+            58.9,
+            58.95,
+            60.13
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0716,
+          "min": 0.0697,
+          "max": 0.0744,
+          "values": [
+            0.0697,
+            0.0716,
+            0.0744
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 10.4,
+          "min": 10.38,
+          "max": 10.55,
+          "values": [
+            10.38,
+            10.4,
+            10.55
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.2929,
+          "min": 0.2821,
+          "max": 0.3037,
+          "values": [
+            0.2821,
+            0.2929,
+            0.3037
+          ]
+        },
+        "throttlePct": {
+          "median": 0.084,
+          "min": 0,
+          "max": 0.336,
+          "values": [
+            0,
+            0.084,
+            0.336
+          ]
+        },
+        "maxMemMiB": {
+          "median": 438.2,
+          "min": 435.4,
+          "max": 444.6,
+          "values": [
+            435.4,
+            438.2,
+            444.6
+          ]
+        }
+      }
+    },
+    "writes": 58,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 58,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 58,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "mixed-0.1",
+    "rps": 250,
+    "cache": "OFF",
+    "n": 3,
+    "status": "SATURATED",
+    "saturatedCount": 3,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 196.25,
+      "min": 192.94166666666666,
+      "max": 198.01666666666668,
+      "values": [
+        192.94166666666666,
+        196.25,
+        198.01666666666668
+      ]
+    },
+    "p50": {
+      "median": 1434.198318,
+      "min": 774.408475,
+      "max": 1649.336016,
+      "values": [
+        774.408475,
+        1434.198318,
+        1649.336016
+      ]
+    },
+    "p95": {
+      "median": 5000.2450382,
+      "min": 4999.74067915,
+      "max": 5000.54810595,
+      "values": [
+        4999.74067915,
+        5000.2450382,
+        5000.54810595
+      ]
+    },
+    "p99": {
+      "median": 5001.763913,
+      "min": 5000.76770136,
+      "max": 5002.594964530001,
+      "values": [
+        5000.76770136,
+        5001.763913,
+        5002.594964530001
+      ]
+    },
+    "hitP50": null,
+    "hitP95": null,
+    "missP50": {
+      "median": 1283.552764,
+      "min": 613.4097385,
+      "max": 1618.722564,
+      "values": [
+        613.4097385,
+        1283.552764,
+        1618.722564
+      ]
+    },
+    "missP95": {
+      "median": 2159.6512066,
+      "min": 1534.1676391499998,
+      "max": 2844.990141399996,
+      "values": [
+        1534.1676391499998,
+        2159.6512066,
+        2844.990141399996
+      ]
+    },
+    "errPct": {
+      "median": 15.198894311752257,
+      "min": 7.180467091295117,
+      "max": 23.979463008164295,
+      "values": [
+        7.180467091295117,
+        15.198894311752257,
+        23.979463008164295
+      ]
+    },
+    "droppedPct": {
+      "median": 21.503333333333334,
+      "min": 20.796666666666667,
+      "max": 22.826666666666668,
+      "values": [
+        20.796666666666667,
+        21.503333333333334,
+        22.826666666666668
+      ]
+    },
+    "droppedCount": {
+      "median": 6451,
+      "min": 6239,
+      "max": 6848,
+      "values": [
+        6239,
+        6451,
+        6848
+      ]
+    },
+    "appHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "listHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detailHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "redisDiagHitRatio": null,
+    "mongoQuery": {
+      "median": 22981,
+      "min": 21557,
+      "max": 23008,
+      "values": [
+        21557,
+        22981,
+        23008
+      ]
+    },
+    "mongoUpdate": {
+      "median": 142,
+      "min": 0,
+      "max": 175,
+      "values": [
+        0,
+        142,
+        175
+      ]
+    },
+    "mongoCommand": {
+      "median": 11502,
+      "min": 10736,
+      "max": 11533,
+      "values": [
+        10736,
+        11502,
+        11533
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 1.4239,
+          "min": 1.3869,
+          "max": 1.4299,
+          "values": [
+            1.3869,
+            1.4239,
+            1.4299
+          ]
+        },
+        "throttlePct": {
+          "median": 94.103,
+          "min": 90.112,
+          "max": 97.002,
+          "values": [
+            90.112,
+            94.103,
+            97.002
+          ]
+        },
+        "maxMemMiB": {
+          "median": 245.5,
+          "min": 243.9,
+          "max": 245.7,
+          "values": [
+            243.9,
+            245.5,
+            245.7
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0209,
+          "min": 0.0193,
+          "max": 0.0212,
+          "values": [
+            0.0193,
+            0.0209,
+            0.0212
+          ]
+        },
+        "throttlePct": {
+          "median": 1.028,
+          "min": 0.705,
+          "max": 1.519,
+          "values": [
+            0.705,
+            1.028,
+            1.519
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.13,
+          "min": 9.04,
+          "max": 9.26,
+          "values": [
+            9.04,
+            9.13,
+            9.26
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.9358,
+          "min": 0.9342,
+          "max": 0.9396,
+          "values": [
+            0.9342,
+            0.9358,
+            0.9396
+          ]
+        },
+        "throttlePct": {
+          "median": 64.123,
+          "min": 60.87,
+          "max": 68.546,
+          "values": [
+            60.87,
+            64.123,
+            68.546
+          ]
+        },
+        "maxMemMiB": {
+          "median": 87.95,
+          "min": 78.52,
+          "max": 89.46,
+          "values": [
+            78.52,
+            87.95,
+            89.46
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.091,
+          "min": 0.0885,
+          "max": 0.1009,
+          "values": [
+            0.0885,
+            0.091,
+            0.1009
+          ]
+        },
+        "throttlePct": {
+          "median": 0.082,
+          "min": 0,
+          "max": 0.327,
+          "values": [
+            0,
+            0.082,
+            0.327
+          ]
+        },
+        "maxMemMiB": {
+          "median": 19.71,
+          "min": 18.66,
+          "max": 20.06,
+          "values": [
+            18.66,
+            19.71,
+            20.06
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.4424,
+          "min": 0.4332,
+          "max": 0.4464,
+          "values": [
+            0.4332,
+            0.4424,
+            0.4464
+          ]
+        },
+        "throttlePct": {
+          "median": 0.166,
+          "min": 0,
+          "max": 0.248,
+          "values": [
+            0,
+            0.166,
+            0.248
+          ]
+        },
+        "maxMemMiB": {
+          "median": 1261.57,
+          "min": 1206.27,
+          "max": 1338.37,
+          "values": [
+            1206.27,
+            1261.57,
+            1338.37
+          ]
+        }
+      }
+    },
+    "writes": 96,
+    "writePoolOverflow": 33,
+    "rau": {
+      "detailPass": 76,
+      "detailHttpErr": 1,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 77,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "mixed-0.1",
+    "rps": 250,
+    "cache": "ON",
+    "n": 3,
+    "status": "SATURATED",
+    "saturatedCount": 1,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 247.53333333333333,
+      "min": 225.66666666666666,
+      "max": 250.00833333333333,
+      "values": [
+        225.66666666666666,
+        247.53333333333333,
+        250.00833333333333
+      ]
+    },
+    "p50": {
+      "median": 2.6715470000000003,
+      "min": 2.643665,
+      "max": 3.4332835,
+      "values": [
+        2.643665,
+        2.6715470000000003,
+        3.4332835
+      ]
+    },
+    "p95": {
+      "median": 161.88032859999984,
+      "min": 22.375541,
+      "max": 1094.0625074999987,
+      "values": [
+        22.375541,
+        161.88032859999984,
+        1094.0625074999987
+      ]
+    },
+    "p99": {
+      "median": 857.2259431900011,
+      "min": 62.957485,
+      "max": 5000.65115939,
+      "values": [
+        62.957485,
+        857.2259431900011,
+        5000.65115939
+      ]
+    },
+    "hitP50": {
+      "median": 2.4751325,
+      "min": 2.4362375,
+      "max": 2.712079,
+      "values": [
+        2.4362375,
+        2.4751325,
+        2.712079
+      ]
+    },
+    "hitP95": {
+      "median": 138.70046424999938,
+      "min": 11.933205249999958,
+      "max": 227.85729284999977,
+      "values": [
+        11.933205249999958,
+        138.70046424999938,
+        227.85729284999977
+      ]
+    },
+    "missP50": {
+      "median": 13.259642,
+      "min": 12.819359,
+      "max": 14.705668,
+      "values": [
+        12.819359,
+        13.259642,
+        14.705668
+      ]
+    },
+    "missP95": {
+      "median": 236.626236,
+      "min": 42.67623959999996,
+      "max": 978.901577799998,
+      "values": [
+        42.67623959999996,
+        236.626236,
+        978.901577799998
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 3.245937961595273,
+      "values": [
+        0,
+        0,
+        3.245937961595273
+      ]
+    },
+    "droppedPct": {
+      "median": 0.9900000000000001,
+      "min": 0,
+      "max": 9.733333333333333,
+      "values": [
+        0,
+        0.9900000000000001,
+        9.733333333333333
+      ]
+    },
+    "droppedCount": {
+      "median": 297,
+      "min": 0,
+      "max": 2920,
+      "values": [
+        0,
+        297,
+        2920
+      ]
+    },
+    "appHitRatio": {
+      "median": 81.43131507126252,
+      "min": 80.08100569332467,
+      "max": 81.53882086016483,
+      "values": [
+        80.08100569332467,
+        81.43131507126252,
+        81.53882086016483
+      ]
+    },
+    "listHitRatio": {
+      "median": 78.29980618859854,
+      "min": 75.97501523461304,
+      "max": 78.53452325035228,
+      "values": [
+        75.97501523461304,
+        78.29980618859854,
+        78.53452325035228
+      ]
+    },
+    "detailHitRatio": {
+      "median": 84.35300487276665,
+      "min": 84.21375450433183,
+      "max": 84.76812366737741,
+      "values": [
+        84.21375450433183,
+        84.35300487276665,
+        84.76812366737741
+      ]
+    },
+    "redisDiagHitRatio": {
+      "median": 87.53,
+      "min": 86.44,
+      "max": 87.6,
+      "values": [
+        86.44,
+        87.53,
+        87.6
+      ]
+    },
+    "mongoQuery": {
+      "median": 5415,
+      "min": 5360,
+      "max": 5421,
+      "values": [
+        5360,
+        5415,
+        5421
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 116,
+      "values": [
+        0,
+        0,
+        116
+      ]
+    },
+    "mongoCommand": {
+      "median": 3257,
+      "min": 3213,
+      "max": 3354,
+      "values": [
+        3213,
+        3257,
+        3354
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.3872,
+          "min": 0.3783,
+          "max": 0.5759,
+          "values": [
+            0.3783,
+            0.3872,
+            0.5759
+          ]
+        },
+        "throttlePct": {
+          "median": 2.352,
+          "min": 0.491,
+          "max": 13.944,
+          "values": [
+            0.491,
+            2.352,
+            13.944
+          ]
+        },
+        "maxMemMiB": {
+          "median": 241.9,
+          "min": 240.7,
+          "max": 243.1,
+          "values": [
+            240.7,
+            241.9,
+            243.1
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0676,
+          "min": 0.0652,
+          "max": 0.0787,
+          "values": [
+            0.0652,
+            0.0676,
+            0.0787
+          ]
+        },
+        "throttlePct": {
+          "median": 1.679,
+          "min": 0.726,
+          "max": 4.348,
+          "values": [
+            0.726,
+            1.679,
+            4.348
+          ]
+        },
+        "maxMemMiB": {
+          "median": 52.52,
+          "min": 52.19,
+          "max": 53.94,
+          "values": [
+            52.19,
+            52.52,
+            53.94
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.5793,
+          "min": 0.5764,
+          "max": 0.6953,
+          "values": [
+            0.5764,
+            0.5793,
+            0.6953
+          ]
+        },
+        "throttlePct": {
+          "median": 11.586,
+          "min": 8.135,
+          "max": 21.937,
+          "values": [
+            8.135,
+            11.586,
+            21.937
+          ]
+        },
+        "maxMemMiB": {
+          "median": 64.5,
+          "min": 60.86,
+          "max": 65.98,
+          "values": [
+            60.86,
+            64.5,
+            65.98
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.1107,
+          "min": 0.1091,
+          "max": 0.142,
+          "values": [
+            0.1091,
+            0.1107,
+            0.142
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 2.762,
+          "values": [
+            0,
+            0,
+            2.762
+          ]
+        },
+        "maxMemMiB": {
+          "median": 12.96,
+          "min": 10.84,
+          "max": 16.46,
+          "values": [
+            10.84,
+            12.96,
+            16.46
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.4524,
+          "min": 0.4255,
+          "max": 0.6592,
+          "values": [
+            0.4255,
+            0.4524,
+            0.6592
+          ]
+        },
+        "throttlePct": {
+          "median": 1.695,
+          "min": 0.589,
+          "max": 4.515,
+          "values": [
+            0.589,
+            1.695,
+            4.515
+          ]
+        },
+        "maxMemMiB": {
+          "median": 840.8,
+          "min": 578,
+          "max": 937.6,
+          "values": [
+            578,
+            840.8,
+            937.6
+          ]
+        }
+      }
+    },
+    "writes": 86,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 85,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 85,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "mixed-5",
+    "rps": 50,
+    "cache": "OFF",
+    "n": 3,
+    "status": "OK",
+    "saturatedCount": 0,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 50.00833333333333,
+      "min": 50.00833333333333,
+      "max": 50.00833333333333,
+      "values": [
+        50.00833333333333,
+        50.00833333333333,
+        50.00833333333333
+      ]
+    },
+    "p50": {
+      "median": 6.405285,
+      "min": 6.220544,
+      "max": 6.546406,
+      "values": [
+        6.220544,
+        6.405285,
+        6.546406
+      ]
+    },
+    "p95": {
+      "median": 12.229181,
+      "min": 12.151069,
+      "max": 12.318273,
+      "values": [
+        12.151069,
+        12.229181,
+        12.318273
+      ]
+    },
+    "p99": {
+      "median": 14.362957,
+      "min": 14.000522,
+      "max": 15.290376,
+      "values": [
+        14.000522,
+        14.362957,
+        15.290376
+      ]
+    },
+    "hitP50": null,
+    "hitP95": null,
+    "missP50": {
+      "median": 9.987069,
+      "min": 6.6688865,
+      "max": 10.068419,
+      "values": [
+        6.6688865,
+        9.987069,
+        10.068419
+      ]
+    },
+    "missP95": {
+      "median": 12.257605,
+      "min": 12.177839499999997,
+      "max": 12.337575199999998,
+      "values": [
+        12.177839499999997,
+        12.257605,
+        12.337575199999998
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "appHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "listHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detailHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "redisDiagHitRatio": null,
+    "mongoQuery": {
+      "median": 5902,
+      "min": 5901,
+      "max": 5914,
+      "values": [
+        5901,
+        5902,
+        5914
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 17,
+      "values": [
+        0,
+        0,
+        17
+      ]
+    },
+    "mongoCommand": {
+      "median": 3160,
+      "min": 3133,
+      "max": 3191,
+      "values": [
+        3133,
+        3160,
+        3191
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.2562,
+          "min": 0.25,
+          "max": 0.2769,
+          "values": [
+            0.25,
+            0.2562,
+            0.2769
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.494,
+          "values": [
+            0,
+            0,
+            0.494
+          ]
+        },
+        "maxMemMiB": {
+          "median": 241.6,
+          "min": 240.7,
+          "max": 275.6,
+          "values": [
+            240.7,
+            241.6,
+            275.6
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0148,
+          "min": 0.0138,
+          "max": 0.0153,
+          "values": [
+            0.0138,
+            0.0148,
+            0.0153
+          ]
+        },
+        "throttlePct": {
+          "median": 0.09,
+          "min": 0,
+          "max": 0.177,
+          "values": [
+            0,
+            0.09,
+            0.177
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.2,
+          "min": 9.11,
+          "max": 9.29,
+          "values": [
+            9.11,
+            9.2,
+            9.29
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.1877,
+          "min": 0.1815,
+          "max": 0.1878,
+          "values": [
+            0.1815,
+            0.1877,
+            0.1878
+          ]
+        },
+        "throttlePct": {
+          "median": 0.332,
+          "min": 0.331,
+          "max": 0.666,
+          "values": [
+            0.331,
+            0.332,
+            0.666
+          ]
+        },
+        "maxMemMiB": {
+          "median": 57.97,
+          "min": 57.85,
+          "max": 58.38,
+          "values": [
+            57.85,
+            57.97,
+            58.38
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.025,
+          "min": 0.0245,
+          "max": 0.0251,
+          "values": [
+            0.0245,
+            0.025,
+            0.0251
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.82,
+          "min": 9.71,
+          "max": 9.97,
+          "values": [
+            9.71,
+            9.82,
+            9.97
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.1096,
+          "min": 0.1088,
+          "max": 0.1105,
+          "values": [
+            0.1088,
+            0.1096,
+            0.1105
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 155,
+          "min": 154.5,
+          "max": 156,
+          "values": [
+            154.5,
+            155,
+            156
+          ]
+        }
+      }
+    },
+    "writes": 890,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 890,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 41,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "mixed-5",
+    "rps": 50,
+    "cache": "ON",
+    "n": 3,
+    "status": "OK",
+    "saturatedCount": 0,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 50.00833333333333,
+      "min": 50.00833333333333,
+      "max": 50.00833333333333,
+      "values": [
+        50.00833333333333,
+        50.00833333333333,
+        50.00833333333333
+      ]
+    },
+    "p50": {
+      "median": 4.27209,
+      "min": 4.165923,
+      "max": 4.362908,
+      "values": [
+        4.165923,
+        4.27209,
+        4.362908
+      ]
+    },
+    "p95": {
+      "median": 14.043967,
+      "min": 13.950323,
+      "max": 14.201604,
+      "values": [
+        13.950323,
+        14.043967,
+        14.201604
+      ]
+    },
+    "p99": {
+      "median": 17.010407,
+      "min": 15.681975,
+      "max": 18.342184,
+      "values": [
+        15.681975,
+        17.010407,
+        18.342184
+      ]
+    },
+    "hitP50": {
+      "median": 2.229593,
+      "min": 2.220461,
+      "max": 2.269876,
+      "values": [
+        2.220461,
+        2.229593,
+        2.269876
+      ]
+    },
+    "hitP95": {
+      "median": 3.1909672,
+      "min": 3.1508731999999995,
+      "max": 3.2879238,
+      "values": [
+        3.1508731999999995,
+        3.1909672,
+        3.2879238
+      ]
+    },
+    "missP50": {
+      "median": 12.6886015,
+      "min": 12.674375999999999,
+      "max": 12.8787745,
+      "values": [
+        12.674375999999999,
+        12.6886015,
+        12.8787745
+      ]
+    },
+    "missP95": {
+      "median": 14.965922350000001,
+      "min": 14.56193935,
+      "max": 15.599007350000015,
+      "values": [
+        14.56193935,
+        14.965922350000001,
+        15.599007350000015
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "appHitRatio": {
+      "median": 51.39107611548557,
+      "min": 51.22893258426966,
+      "max": 51.80849204962432,
+      "values": [
+        51.22893258426966,
+        51.39107611548557,
+        51.80849204962432
+      ]
+    },
+    "listHitRatio": {
+      "median": 23.46483704974271,
+      "min": 21.690534404470835,
+      "max": 23.588500173190162,
+      "values": [
+        21.690534404470835,
+        23.46483704974271,
+        23.588500173190162
+      ]
+    },
+    "detailHitRatio": {
+      "median": 80.53596614950635,
+      "min": 80.46428571428571,
+      "max": 81.08012707377338,
+      "values": [
+        80.46428571428571,
+        80.53596614950635,
+        81.08012707377338
+      ]
+    },
+    "redisDiagHitRatio": {
+      "median": 65.57,
+      "min": 65.18,
+      "max": 65.71000000000001,
+      "values": [
+        65.18,
+        65.57,
+        65.71000000000001
+      ]
+    },
+    "mongoQuery": {
+      "median": 3029,
+      "min": 3012,
+      "max": 3044,
+      "values": [
+        3012,
+        3029,
+        3044
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 15,
+      "values": [
+        0,
+        0,
+        15
+      ]
+    },
+    "mongoCommand": {
+      "median": 2527,
+      "min": 2500,
+      "max": 2539,
+      "values": [
+        2500,
+        2527,
+        2539
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.1944,
+          "min": 0.1879,
+          "max": 0.1964,
+          "values": [
+            0.1879,
+            0.1944,
+            0.1964
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 241.3,
+          "min": 239.4,
+          "max": 241.6,
+          "values": [
+            239.4,
+            241.3,
+            241.6
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0299,
+          "min": 0.0276,
+          "max": 0.03,
+          "values": [
+            0.0276,
+            0.0299,
+            0.03
+          ]
+        },
+        "throttlePct": {
+          "median": 0.327,
+          "min": 0.08,
+          "max": 0.41,
+          "values": [
+            0.08,
+            0.327,
+            0.41
+          ]
+        },
+        "maxMemMiB": {
+          "median": 39.05,
+          "min": 38.65,
+          "max": 39.49,
+          "values": [
+            38.65,
+            39.05,
+            39.49
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.193,
+          "min": 0.1903,
+          "max": 0.1931,
+          "values": [
+            0.1903,
+            0.193,
+            0.1931
+          ]
+        },
+        "throttlePct": {
+          "median": 0.747,
+          "min": 0.652,
+          "max": 1.164,
+          "values": [
+            0.652,
+            0.747,
+            1.164
+          ]
+        },
+        "maxMemMiB": {
+          "median": 57.72,
+          "min": 56.3,
+          "max": 57.94,
+          "values": [
+            56.3,
+            57.72,
+            57.94
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0246,
+          "min": 0.0237,
+          "max": 0.0247,
+          "values": [
+            0.0237,
+            0.0246,
+            0.0247
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.77,
+          "min": 9.76,
+          "max": 9.84,
+          "values": [
+            9.76,
+            9.77,
+            9.84
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.1088,
+          "min": 0.1088,
+          "max": 0.1107,
+          "values": [
+            0.1088,
+            0.1088,
+            0.1107
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 156.2,
+          "min": 155.6,
+          "max": 156.3,
+          "values": [
+            155.6,
+            156.2,
+            156.3
+          ]
+        }
+      }
+    },
+    "writes": 869,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 869,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 46,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "mixed-5",
+    "rps": 100,
+    "cache": "OFF",
+    "n": 3,
+    "status": "OK",
+    "saturatedCount": 0,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 100,
+      "min": 100,
+      "max": 100.00833333333334,
+      "values": [
+        100,
+        100,
+        100.00833333333334
+      ]
+    },
+    "p50": {
+      "median": 6.5304145,
+      "min": 5.948351,
+      "max": 6.787077,
+      "values": [
+        5.948351,
+        6.5304145,
+        6.787077
+      ]
+    },
+    "p95": {
+      "median": 14.361185,
+      "min": 14.222205249999996,
+      "max": 16.728098799999994,
+      "values": [
+        14.222205249999996,
+        14.361185,
+        16.728098799999994
+      ]
+    },
+    "p99": {
+      "median": 31.650357,
+      "min": 26.454803580000025,
+      "max": 52.25267096000006,
+      "values": [
+        26.454803580000025,
+        31.650357,
+        52.25267096000006
+      ]
+    },
+    "hitP50": null,
+    "hitP95": null,
+    "missP50": {
+      "median": 9.679,
+      "min": 8.371028,
+      "max": 9.780469,
+      "values": [
+        8.371028,
+        9.679,
+        9.780469
+      ]
+    },
+    "missP95": {
+      "median": 14.464301799999996,
+      "min": 14.386594999999991,
+      "max": 16.829369,
+      "values": [
+        14.386594999999991,
+        14.464301799999996,
+        16.829369
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "appHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "listHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detailHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "redisDiagHitRatio": null,
+    "mongoQuery": {
+      "median": 11790,
+      "min": 11722,
+      "max": 11831,
+      "values": [
+        11722,
+        11790,
+        11831
+      ]
+    },
+    "mongoUpdate": {
+      "median": 34,
+      "min": 0,
+      "max": 65,
+      "values": [
+        0,
+        34,
+        65
+      ]
+    },
+    "mongoCommand": {
+      "median": 6150,
+      "min": 6126,
+      "max": 6200,
+      "values": [
+        6126,
+        6150,
+        6200
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.4769,
+          "min": 0.4722,
+          "max": 0.5002,
+          "values": [
+            0.4722,
+            0.4769,
+            0.5002
+          ]
+        },
+        "throttlePct": {
+          "median": 0.082,
+          "min": 0.082,
+          "max": 0.738,
+          "values": [
+            0.082,
+            0.082,
+            0.738
+          ]
+        },
+        "maxMemMiB": {
+          "median": 238.2,
+          "min": 237.7,
+          "max": 238.7,
+          "values": [
+            237.7,
+            238.2,
+            238.7
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0152,
+          "min": 0.0151,
+          "max": 0.0172,
+          "values": [
+            0.0151,
+            0.0152,
+            0.0172
+          ]
+        },
+        "throttlePct": {
+          "median": 0.183,
+          "min": 0.091,
+          "max": 0.923,
+          "values": [
+            0.091,
+            0.183,
+            0.923
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.86,
+          "min": 9.32,
+          "max": 9.88,
+          "values": [
+            9.32,
+            9.86,
+            9.88
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.3513,
+          "min": 0.343,
+          "max": 0.3636,
+          "values": [
+            0.343,
+            0.3513,
+            0.3636
+          ]
+        },
+        "throttlePct": {
+          "median": 2.558,
+          "min": 2.161,
+          "max": 2.716,
+          "values": [
+            2.161,
+            2.558,
+            2.716
+          ]
+        },
+        "maxMemMiB": {
+          "median": 59.13,
+          "min": 59.07,
+          "max": 59.23,
+          "values": [
+            59.07,
+            59.13,
+            59.23
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0463,
+          "min": 0.0461,
+          "max": 0.048,
+          "values": [
+            0.0461,
+            0.0463,
+            0.048
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "values": [
+            0,
+            0,
+            0
+          ]
+        },
+        "maxMemMiB": {
+          "median": 9.9,
+          "min": 9.77,
+          "max": 10.08,
+          "values": [
+            9.77,
+            9.9,
+            10.08
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.1922,
+          "min": 0.1873,
+          "max": 0.2027,
+          "values": [
+            0.1873,
+            0.1922,
+            0.2027
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.084,
+          "values": [
+            0,
+            0,
+            0.084
+          ]
+        },
+        "maxMemMiB": {
+          "median": 275,
+          "min": 274.7,
+          "max": 279,
+          "values": [
+            274.7,
+            275,
+            279
+          ]
+        }
+      }
+    },
+    "writes": 1722,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 1722,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 96,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "mixed-5",
+    "rps": 100,
+    "cache": "ON",
+    "n": 3,
+    "status": "SATURATED",
+    "saturatedCount": 1,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 100.00833333333334,
+      "min": 95.84166666666667,
+      "max": 100.00833333333334,
+      "values": [
+        95.84166666666667,
+        100.00833333333334,
+        100.00833333333334
+      ]
+    },
+    "p50": {
+      "median": 4.85399,
+      "min": 4.836161,
+      "max": 4.930902,
+      "values": [
+        4.836161,
+        4.85399,
+        4.930902
+      ]
+    },
+    "p95": {
+      "median": 20.060683,
+      "min": 16.138966,
+      "max": 20.1071,
+      "values": [
+        16.138966,
+        20.060683,
+        20.1071
+      ]
+    },
+    "p99": {
+      "median": 129.348019,
+      "min": 33.102331,
+      "max": 1239.405723,
+      "values": [
+        33.102331,
+        129.348019,
+        1239.405723
+      ]
+    },
+    "hitP50": {
+      "median": 2.568204,
+      "min": 2.390274,
+      "max": 2.575032,
+      "values": [
+        2.390274,
+        2.568204,
+        2.575032
+      ]
+    },
+    "hitP95": {
+      "median": 4.910053199999984,
+      "min": 4.2208786,
+      "max": 5.027906399999999,
+      "values": [
+        4.2208786,
+        4.910053199999984,
+        5.027906399999999
+      ]
+    },
+    "missP50": {
+      "median": 13.5076805,
+      "min": 12.78802,
+      "max": 13.560467,
+      "values": [
+        12.78802,
+        13.5076805,
+        13.560467
+      ]
+    },
+    "missP95": {
+      "median": 28.96323840000003,
+      "min": 18.177049199999995,
+      "max": 45.35001475000012,
+      "values": [
+        18.177049199999995,
+        28.96323840000003,
+        45.35001475000012
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0.21737240239979133,
+      "values": [
+        0,
+        0,
+        0.21737240239979133
+      ]
+    },
+    "droppedPct": {
+      "median": 0,
+      "min": 0,
+      "max": 4.166666666666666,
+      "values": [
+        0,
+        0,
+        4.166666666666666
+      ]
+    },
+    "droppedCount": {
+      "median": 0,
+      "min": 0,
+      "max": 500,
+      "values": [
+        0,
+        0,
+        500
+      ]
+    },
+    "appHitRatio": {
+      "median": 51.384264937795685,
+      "min": 50.47376732760134,
+      "max": 51.819345401353075,
+      "values": [
+        50.47376732760134,
+        51.384264937795685,
+        51.819345401353075
+      ]
+    },
+    "listHitRatio": {
+      "median": 22.003140813121618,
+      "min": 19.679554162312783,
+      "max": 22.73053462504485,
+      "values": [
+        19.679554162312783,
+        22.003140813121618,
+        22.73053462504485
+      ]
+    },
+    "detailHitRatio": {
+      "median": 81.73620933521923,
+      "min": 81.0135491817702,
+      "max": 82.0469798657718,
+      "values": [
+        81.0135491817702,
+        81.73620933521923,
+        82.0469798657718
+      ]
+    },
+    "redisDiagHitRatio": {
+      "median": 65.35,
+      "min": 64.71000000000001,
+      "max": 65.86,
+      "values": [
+        64.71000000000001,
+        65.35,
+        65.86
+      ]
+    },
+    "mongoQuery": {
+      "median": 6061,
+      "min": 5756,
+      "max": 6129,
+      "values": [
+        5756,
+        6061,
+        6129
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 28,
+      "values": [
+        0,
+        0,
+        28
+      ]
+    },
+    "mongoCommand": {
+      "median": 5035,
+      "min": 4844,
+      "max": 5156,
+      "values": [
+        4844,
+        5035,
+        5156
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 0.4047,
+          "min": 0.3779,
+          "max": 0.4591,
+          "values": [
+            0.3779,
+            0.4047,
+            0.4591
+          ]
+        },
+        "throttlePct": {
+          "median": 1.147,
+          "min": 0,
+          "max": 7.267,
+          "values": [
+            0,
+            1.147,
+            7.267
+          ]
+        },
+        "maxMemMiB": {
+          "median": 241.6,
+          "min": 236.8,
+          "max": 241.8,
+          "values": [
+            236.8,
+            241.6,
+            241.8
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0454,
+          "min": 0.0442,
+          "max": 0.0582,
+          "values": [
+            0.0442,
+            0.0454,
+            0.0582
+          ]
+        },
+        "throttlePct": {
+          "median": 1.063,
+          "min": 0.731,
+          "max": 2.874,
+          "values": [
+            0.731,
+            1.063,
+            2.874
+          ]
+        },
+        "maxMemMiB": {
+          "median": 65.14,
+          "min": 64.96,
+          "max": 68.68,
+          "values": [
+            64.96,
+            65.14,
+            68.68
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.3776,
+          "min": 0.3759,
+          "max": 0.4012,
+          "values": [
+            0.3759,
+            0.3776,
+            0.4012
+          ]
+        },
+        "throttlePct": {
+          "median": 3.63,
+          "min": 3.468,
+          "max": 4.305,
+          "values": [
+            3.468,
+            3.63,
+            4.305
+          ]
+        },
+        "maxMemMiB": {
+          "median": 60.63,
+          "min": 60.59,
+          "max": 60.97,
+          "values": [
+            60.59,
+            60.63,
+            60.97
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.051,
+          "min": 0.0483,
+          "max": 0.0552,
+          "values": [
+            0.0483,
+            0.051,
+            0.0552
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.084,
+          "values": [
+            0,
+            0,
+            0.084
+          ]
+        },
+        "maxMemMiB": {
+          "median": 10.2,
+          "min": 9.88,
+          "max": 11.09,
+          "values": [
+            9.88,
+            10.2,
+            11.09
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.2174,
+          "min": 0.2067,
+          "max": 0.2592,
+          "values": [
+            0.2067,
+            0.2174,
+            0.2592
+          ]
+        },
+        "throttlePct": {
+          "median": 0.084,
+          "min": 0,
+          "max": 0.084,
+          "values": [
+            0,
+            0.084,
+            0.084
+          ]
+        },
+        "maxMemMiB": {
+          "median": 307.1,
+          "min": 273.6,
+          "max": 330.3,
+          "values": [
+            273.6,
+            307.1,
+            330.3
+          ]
+        }
+      }
+    },
+    "writes": 1729,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 1728,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 85,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "mixed-5",
+    "rps": 200,
+    "cache": "OFF",
+    "n": 3,
+    "status": "SATURATED",
+    "saturatedCount": 3,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 186.475,
+      "min": 173.525,
+      "max": 189.25,
+      "values": [
+        173.525,
+        186.475,
+        189.25
+      ]
+    },
+    "p50": {
+      "median": 749.0794995,
+      "min": 504.318059,
+      "max": 988.303058,
+      "values": [
+        504.318059,
+        749.0794995,
+        988.303058
+      ]
+    },
+    "p95": {
+      "median": 2216.369155200002,
+      "min": 1839.6038941999996,
+      "max": 5000.1889478,
+      "values": [
+        1839.6038941999996,
+        2216.369155200002,
+        5000.1889478
+      ]
+    },
+    "p99": {
+      "median": 5000.21727812,
+      "min": 5000.12619788,
+      "max": 5002.53802386,
+      "values": [
+        5000.12619788,
+        5000.21727812,
+        5002.53802386
+      ]
+    },
+    "hitP50": null,
+    "hitP95": null,
+    "missP50": {
+      "median": 741.0962890000001,
+      "min": 389.62153750000004,
+      "max": 976.5989115,
+      "values": [
+        389.62153750000004,
+        741.0962890000001,
+        976.5989115
+      ]
+    },
+    "missP95": {
+      "median": 1887.3877523499993,
+      "min": 1702.7438263499994,
+      "max": 1887.4017191499997,
+      "values": [
+        1702.7438263499994,
+        1887.3877523499993,
+        1887.4017191499997
+      ]
+    },
+    "errPct": {
+      "median": 2.7394199401170845,
+      "min": 1.58960810215764,
+      "max": 10.978245209623974,
+      "values": [
+        1.58960810215764,
+        2.7394199401170845,
+        10.978245209623974
+      ]
+    },
+    "droppedPct": {
+      "median": 6.766666666666667,
+      "min": 5.379166666666666,
+      "max": 13.241666666666665,
+      "values": [
+        5.379166666666666,
+        6.766666666666667,
+        13.241666666666665
+      ]
+    },
+    "droppedCount": {
+      "median": 1624,
+      "min": 1291,
+      "max": 3178,
+      "values": [
+        1291,
+        1624,
+        3178
+      ]
+    },
+    "appHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "listHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "detailHitRatio": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "redisDiagHitRatio": null,
+    "mongoQuery": {
+      "median": 21765,
+      "min": 19756,
+      "max": 21952,
+      "values": [
+        19756,
+        21765,
+        21952
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 200,
+      "values": [
+        0,
+        0,
+        200
+      ]
+    },
+    "mongoCommand": {
+      "median": 11488,
+      "min": 10441,
+      "max": 11648,
+      "values": [
+        10441,
+        11488,
+        11648
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 1.4071,
+          "min": 1.3505,
+          "max": 1.446,
+          "values": [
+            1.3505,
+            1.4071,
+            1.446
+          ]
+        },
+        "throttlePct": {
+          "median": 90.826,
+          "min": 76.14,
+          "max": 97.115,
+          "values": [
+            76.14,
+            90.826,
+            97.115
+          ]
+        },
+        "maxMemMiB": {
+          "median": 249.4,
+          "min": 247.6,
+          "max": 249.9,
+          "values": [
+            247.6,
+            249.4,
+            249.9
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.0215,
+          "min": 0.0212,
+          "max": 0.0349,
+          "values": [
+            0.0212,
+            0.0215,
+            0.0349
+          ]
+        },
+        "throttlePct": {
+          "median": 1.408,
+          "min": 0.615,
+          "max": 4.098,
+          "values": [
+            0.615,
+            1.408,
+            4.098
+          ]
+        },
+        "maxMemMiB": {
+          "median": 11.35,
+          "min": 10.47,
+          "max": 13.52,
+          "values": [
+            10.47,
+            11.35,
+            13.52
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.9419,
+          "min": 0.9253,
+          "max": 0.9615,
+          "values": [
+            0.9253,
+            0.9419,
+            0.9615
+          ]
+        },
+        "throttlePct": {
+          "median": 58.601,
+          "min": 58.046,
+          "max": 78.473,
+          "values": [
+            58.046,
+            58.601,
+            78.473
+          ]
+        },
+        "maxMemMiB": {
+          "median": 81.72,
+          "min": 79.59,
+          "max": 83.07,
+          "values": [
+            79.59,
+            81.72,
+            83.07
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0952,
+          "min": 0.0946,
+          "max": 0.1053,
+          "values": [
+            0.0946,
+            0.0952,
+            0.1053
+          ]
+        },
+        "throttlePct": {
+          "median": 0,
+          "min": 0,
+          "max": 0.746,
+          "values": [
+            0,
+            0,
+            0.746
+          ]
+        },
+        "maxMemMiB": {
+          "median": 16.2,
+          "min": 15.65,
+          "max": 16.59,
+          "values": [
+            15.65,
+            16.2,
+            16.59
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.4492,
+          "min": 0.432,
+          "max": 0.4958,
+          "values": [
+            0.432,
+            0.4492,
+            0.4958
+          ]
+        },
+        "throttlePct": {
+          "median": 0.253,
+          "min": 0.167,
+          "max": 0.581,
+          "values": [
+            0.167,
+            0.253,
+            0.581
+          ]
+        },
+        "maxMemMiB": {
+          "median": 965.2,
+          "min": 932.7,
+          "max": 969.6,
+          "values": [
+            932.7,
+            965.2,
+            969.6
+          ]
+        }
+      }
+    },
+    "writes": 3289,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 3126,
+      "detailHttpErr": 5,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 1,
+      "listPass": 150,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  },
+  {
+    "scenario": "mixed-5",
+    "rps": 200,
+    "cache": "ON",
+    "n": 3,
+    "status": "SATURATED",
+    "saturatedCount": 2,
+    "invalidCount": 0,
+    "achievedRps": {
+      "median": 197.39166666666668,
+      "min": 194.55,
+      "max": 200,
+      "values": [
+        194.55,
+        197.39166666666668,
+        200
+      ]
+    },
+    "p50": {
+      "median": 45.238363,
+      "min": 12.0579485,
+      "max": 316.99795700000004,
+      "values": [
+        12.0579485,
+        45.238363,
+        316.99795700000004
+      ]
+    },
+    "p95": {
+      "median": 1454.9495955,
+      "min": 83.40850539999995,
+      "max": 2100.9063465,
+      "values": [
+        83.40850539999995,
+        1454.9495955,
+        2100.9063465
+      ]
+    },
+    "p99": {
+      "median": 1913.8467674399988,
+      "min": 190.67952863999875,
+      "max": 2661.638112349997,
+      "values": [
+        190.67952863999875,
+        1913.8467674399988,
+        2661.638112349997
+      ]
+    },
+    "hitP50": {
+      "median": 9.720999500000001,
+      "min": 2.962326,
+      "max": 38.0610775,
+      "values": [
+        2.962326,
+        9.720999500000001,
+        38.0610775
+      ]
+    },
+    "hitP95": {
+      "median": 140.5252392500001,
+      "min": 44.05130480000001,
+      "max": 269.65190550000017,
+      "values": [
+        44.05130480000001,
+        140.5252392500001,
+        269.65190550000017
+      ]
+    },
+    "missP50": {
+      "median": 439.274636,
+      "min": 16.818463,
+      "max": 1074.1870490000001,
+      "values": [
+        16.818463,
+        439.274636,
+        1074.1870490000001
+      ]
+    },
+    "missP95": {
+      "median": 1652.3414745000002,
+      "min": 118.87917460000011,
+      "max": 2336.4022376999997,
+      "values": [
+        118.87917460000011,
+        1652.3414745000002,
+        2336.4022376999997
+      ]
+    },
+    "errPct": {
+      "median": 0,
+      "min": 0,
+      "max": 0,
+      "values": [
+        0,
+        0,
+        0
+      ]
+    },
+    "droppedPct": {
+      "median": 1.3083333333333333,
+      "min": 0,
+      "max": 2.7291666666666665,
+      "values": [
+        0,
+        1.3083333333333333,
+        2.7291666666666665
+      ]
+    },
+    "droppedCount": {
+      "median": 314,
+      "min": 0,
+      "max": 655,
+      "values": [
+        0,
+        314,
+        655
+      ]
+    },
+    "appHitRatio": {
+      "median": 45.611696218282006,
+      "min": 42.84813547108629,
+      "max": 51.25914246923313,
+      "values": [
+        42.84813547108629,
+        45.611696218282006,
+        51.25914246923313
+      ]
+    },
+    "listHitRatio": {
+      "median": 8.585991739168644,
+      "min": 3.616394320921511,
+      "max": 19.70642524391316,
+      "values": [
+        3.616394320921511,
+        8.585991739168644,
+        19.70642524391316
+      ]
+    },
+    "detailHitRatio": {
+      "median": 82.77146751476602,
+      "min": 82.59427374301676,
+      "max": 83.48615605897159,
+      "values": [
+        82.59427374301676,
+        82.77146751476602,
+        83.48615605897159
+      ]
+    },
+    "redisDiagHitRatio": {
+      "median": 61.629999999999995,
+      "min": 59.96,
+      "max": 65.16999999999999,
+      "values": [
+        59.96,
+        61.629999999999995,
+        65.16999999999999
+      ]
+    },
+    "mongoQuery": {
+      "median": 13133,
+      "min": 12018,
+      "max": 13336,
+      "values": [
+        12018,
+        13133,
+        13336
+      ]
+    },
+    "mongoUpdate": {
+      "median": 0,
+      "min": 0,
+      "max": 100,
+      "values": [
+        0,
+        0,
+        100
+      ]
+    },
+    "mongoCommand": {
+      "median": 11381,
+      "min": 10135,
+      "max": 11551,
+      "values": [
+        10135,
+        11381,
+        11551
+      ]
+    },
+    "containers": {
+      "mongo-perf": {
+        "avgCores": {
+          "median": 1.2417,
+          "min": 0.9434,
+          "max": 1.3619,
+          "values": [
+            0.9434,
+            1.2417,
+            1.3619
+          ]
+        },
+        "throttlePct": {
+          "median": 64.228,
+          "min": 11.564,
+          "max": 85.22,
+          "values": [
+            11.564,
+            64.228,
+            85.22
+          ]
+        },
+        "maxMemMiB": {
+          "median": 248.3,
+          "min": 248.2,
+          "max": 249.4,
+          "values": [
+            248.2,
+            248.3,
+            249.4
+          ]
+        }
+      },
+      "redis-perf": {
+        "avgCores": {
+          "median": 0.052,
+          "min": 0.0434,
+          "max": 0.0619,
+          "values": [
+            0.0434,
+            0.052,
+            0.0619
+          ]
+        },
+        "throttlePct": {
+          "median": 1.097,
+          "min": 0.662,
+          "max": 1.358,
+          "values": [
+            0.662,
+            1.097,
+            1.358
+          ]
+        },
+        "maxMemMiB": {
+          "median": 119.5,
+          "min": 115.8,
+          "max": 119.7,
+          "values": [
+            115.8,
+            119.5,
+            119.7
+          ]
+        }
+      },
+      "backend": {
+        "avgCores": {
+          "median": 0.8247,
+          "min": 0.7743,
+          "max": 0.872,
+          "values": [
+            0.7743,
+            0.8247,
+            0.872
+          ]
+        },
+        "throttlePct": {
+          "median": 34.385,
+          "min": 21.346,
+          "max": 46.076,
+          "values": [
+            21.346,
+            34.385,
+            46.076
+          ]
+        },
+        "maxMemMiB": {
+          "median": 77.26,
+          "min": 64.55,
+          "max": 81.61,
+          "values": [
+            64.55,
+            77.26,
+            81.61
+          ]
+        }
+      },
+      "nginx-perf": {
+        "avgCores": {
+          "median": 0.0966,
+          "min": 0.0965,
+          "max": 0.098,
+          "values": [
+            0.0965,
+            0.0966,
+            0.098
+          ]
+        },
+        "throttlePct": {
+          "median": 0.084,
+          "min": 0.083,
+          "max": 0.086,
+          "values": [
+            0.083,
+            0.084,
+            0.086
+          ]
+        },
+        "maxMemMiB": {
+          "median": 13.37,
+          "min": 10.86,
+          "max": 15.84,
+          "values": [
+            10.86,
+            13.37,
+            15.84
+          ]
+        }
+      },
+      "k6": {
+        "avgCores": {
+          "median": 0.4024,
+          "min": 0.3843,
+          "max": 0.419,
+          "values": [
+            0.3843,
+            0.4024,
+            0.419
+          ]
+        },
+        "throttlePct": {
+          "median": 0.167,
+          "min": 0,
+          "max": 0.168,
+          "values": [
+            0,
+            0.167,
+            0.168
+          ]
+        },
+        "maxMemMiB": {
+          "median": 671.7,
+          "min": 597.9,
+          "max": 1013,
+          "values": [
+            597.9,
+            671.7,
+            1013
+          ]
+        }
+      }
+    },
+    "writes": 3493,
+    "writePoolOverflow": 0,
+    "rau": {
+      "detailPass": 3493,
+      "detailHttpErr": 0,
+      "detailStaleRedis": 0,
+      "detailStaleMongo": 0,
+      "listPass": 176,
+      "listHttpErr": 0,
+      "listStaleRedis": 0,
+      "listStaleMongo": 0
+    }
+  }
+]
