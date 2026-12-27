@@ -137,18 +137,6 @@ export default function Navbar() {
                     <li>
                       <button
                         onClick={() => {
-                          navigate('/profile');
-                          setProfileOpen(false);
-                        }}
-                        className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs tracking-wider text-base-ink hover:bg-surface-light rounded-sm transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-focal-accent"
-                      >
-                        <User className="h-4 w-4 stroke-[1.5]" />
-                        MY PROFILE
-                      </button>
-                    </li>
-                    <li>
-                      <button
-                        onClick={() => {
                           navigate('/orders');
                           setProfileOpen(false);
                         }}
