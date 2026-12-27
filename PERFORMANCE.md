@@ -6,7 +6,7 @@
 > - **Local isolated stack only:** Results were measured against local `mongo:7` and `redis:7-alpine` containers on a single Docker bridge network. They **do not predict latency or throughput with MongoDB Atlas or Upstash Redis**, where internet/TLS round-trips dominate.
 > - **Small working set:** The entire seeded dataset (**8.40 MB uncompressed**, **1.36 MB compressed**) fits inside MongoDB's WiredTiger memory cache, which **favours the uncached MongoDB baseline**.
 > - **Pilot excluded:** Pilot runs (`perf/results/pilot/`) were used solely to locate saturation points and validate harness telemetry; none appear in the tables or claims below.
-> - **Pre- vs post-`estimatedDocumentCount()` scope:** Commit `1b70a26` replaced `countDocuments()` with `estimatedDocumentCount()` for unfiltered listing. Only the 18-run `listing` matrix was re-run on `1b70a26` ([perf/results/listing-estcount/](file:///D:/WebDevelopment/Projects/E-Commerce/perf/results/listing-estcount/)). `detail` does not call count, so it is unaffected. `mixed-0.1`, `mixed-5`, `cold-cache` (`listing`), and `diag-skip` ran **before** `1b70a26` (with `countDocuments()` issuing a 10,000-doc `COLLSCAN` on every listing miss) and are labeled accordingly.
+> - **Pre- vs post-`estimatedDocumentCount()` scope:** Commit `1b70a26` replaced `countDocuments()` with `estimatedDocumentCount()` for unfiltered listing. Only the 18-run `listing` matrix was re-run on `1b70a26` ([perf/results/listing-estcount/](perf/results/listing-estcount/)). `detail` does not call count, so it is unaffected. `mixed-0.1`, `mixed-5`, `cold-cache` (`listing`), and `diag-skip` ran **before** `1b70a26` (with `countDocuments()` issuing a 10,000-doc `COLLSCAN` on every listing miss) and are labeled accordingly.
 > - The pre-existing untracked `benchmark/` directory was left untouched and none of its numbers are used here.
 
 ---
@@ -25,7 +25,7 @@ Two separate optimizations mattered on Buyora's product APIs:
 *(No latency improvement claims are made for any `SATURATED` or `INVALID` cell — including `listing` 250 OFF, `detail` 500 OFF/ON, `mixed-0.1` 100/175/250 OFF, and `mixed-5` 100 ON / 200 OFF/ON.)*
 
 ### Resume Bullet (measured, non-saturated `OK` vs `OK` values only)
-> Benchmarked Buyora's Express/MongoDB/Redis product APIs across a 10,000-product local Docker Compose catalog with k6 (constant-arrival-rate, 80/20 skew, 3 alternating 2-min runs); caught a `countDocuments()` full `COLLSCAN` (10,000 docs/req) and replaced it with `estimatedDocumentCount()` (`-64.5%` uncached listing `p50` and `-82.8%` Mongo CPU at 100 RPS), then measured Redis cache-aside cutting `GET /api/product/:id` latency at 250 RPS (`88.2%` hit) by 36.9%/25.9%/73.4% (`p50`/`p95`/`p99`: 2.89→1.82, 5.71→4.23, 42.32→11.25 ms) and MongoDB queries by 88.3% (29,418→3,429 per 2 min), while surfacing a `p99` +18.4% regression under 5% writes at 50 RPS.
+> Benchmarked Buyora's Express/MongoDB/Redis product APIs across a 10,000-product local Docker Compose catalog with k6 (constant-arrival-rate, 80/20 skew, 3 alternating 2-min runs); caught a `countDocuments()` full `COLLSCAN` (10,000 docs per cache miss) and replaced it with `estimatedDocumentCount()` (`-64.5%` uncached listing `p50` and `-82.8%` Mongo CPU at 100 RPS), then measured Redis cache-aside cutting `GET /api/product/:id` latency at 250 RPS (`88.2%` hit) by 36.9%/25.9%/73.4% (`p50`/`p95`/`p99`: 2.89→1.82, 5.71→4.23, 42.32→11.25 ms) and MongoDB queries by 88.3% (29,418→3,429 per 2 min).
 
 ---
 
@@ -43,7 +43,7 @@ Two separate optimizations mattered on Buyora's product APIs:
 | Load generator | `grafana/k6:2.4.0` (`go1.27.3`, `linux/amd64`) on Compose network → `http://nginx-perf` |
 | Branch / commits | `perf/load-test`: `630a355` (PUT + invalidation), `d2d0a23` (perf flags + Compose), `02624f7` (initial matrix), `1b70a26` (`estimatedDocumentCount()`) |
 
-### Container Resource Limits ([docker-compose.perf.yml](file:///D:/WebDevelopment/Projects/E-Commerce/docker-compose.perf.yml))
+### Container Resource Limits ([docker-compose.perf.yml](docker-compose.perf.yml))
 
 | Service | CPU Limit | Memory Limit | Notes |
 |---|---:|---:|---|
@@ -53,7 +53,7 @@ Two separate optimizations mattered on Buyora's product APIs:
 | `nginx-perf` | `0.5` | `128m` | `gzip on` (`gzip_min_length 1000`), `limit_req` removed, `keepalive 64` |
 | `k6` | `2.0` | `1536m` | Targets `http://nginx-perf`, HTTP request timeout `5s`, `maxVUs` capped at `600` |
 
-**Difference from production Nginx ([frontend/nginx.conf](file:///D:/WebDevelopment/Projects/E-Commerce/frontend/nginx.conf) vs [nginx.perf.conf](file:///D:/WebDevelopment/Projects/E-Commerce/perf/nginx.perf.conf)):**
+**Difference from production Nginx ([frontend/nginx.conf](frontend/nginx.conf) vs [nginx.perf.conf](perf/nginx.perf.conf)):**
 1. `limit_req_zone` and `limit_req` (10 r/s, burst 20) removed for load testing only.
 2. **Upstream `keepalive 64` with `proxy_set_header Connection ""`** enabled in `nginx.perf.conf` (production `frontend/nginx.conf` sets `Connection 'upgrade'`, disabling upstream keepalive pooling).
 3. `gzip on` with identical `gzip_types` and `gzip_min_length 1000` kept unchanged.
@@ -62,13 +62,13 @@ Two separate optimizations mattered on Buyora's product APIs:
 
 ## 3. Dataset, Indexes & Query Plans (`explain("executionStats")`)
 
-Seeded deterministically and idempotently by [perf/seed.js](file:///D:/WebDevelopment/Projects/E-Commerce/perf/seed.js) into `mongo-perf` (`mongodb://mongo-perf:27017/e-commerce`, leaving `backend/config/mongodb.js` untouched):
+Seeded deterministically and idempotently by [perf/seed.js](perf/seed.js) into `mongo-perf` (`mongodb://mongo-perf:27017/e-commerce`, leaving `backend/config/mongodb.js` untouched):
 - **Idempotency verified:** Run 1 `inserted=10000, alreadyPresent=0`; Run 2 `inserted=0, alreadyPresent=10000`.
 - **Collection stats (`products`):** `10,000` docs, `avgObjSizeBytes: 840`, `dataSizeBytes: 8,404,978` (8.40 MB), `storageSizeBytes: 1,355,776` (1.36 MB compressed), `totalIndexSizeBytes: 270,336`.
 - **Indexes (identical in both cache modes):** `_id_`, `createdAt_-1`, `category_1`, `subCategory_1`, `category_1_subCategory_1`.
 - **Staggered timestamps:** `createdAt` spaced 10 s apart backward from `2026-01-01T00:00:00.000Z` for tie-free pagination.
 
-### Exact Count Command Correction ([explain-count.mjs](file:///D:/WebDevelopment/Projects/E-Commerce/perf/explain-count.mjs), [explain-count.raw.txt](file:///D:/WebDevelopment/Projects/E-Commerce/perf/explain-count.raw.txt))
+### Exact Count Command Correction ([explain-count.mjs](perf/explain-count.mjs), [explain-count.raw.txt](perf/explain-count.raw.txt))
 
 An earlier audit mistakenly ran `explain` on `{ count: "products", query: {} }` instead of the command Mongoose 8 actually sends. Capturing wire commands with `monitorCommands: true` revealed:
 
@@ -79,7 +79,7 @@ An earlier audit mistakenly ran `explain` on `{ count: "products", query: {} }` 
 
 *Tradeoff:* `estimatedDocumentCount()` reads collection metadata and can be slightly approximate after unclean shutdowns or during chunk migrations on sharded clusters; it is appropriate for Buyora's unfiltered storefront pagination.
 
-### Read Query Plans ([explain.json](file:///D:/WebDevelopment/Projects/E-Commerce/perf/explain.json))
+### Read Query Plans ([explain.json](perf/explain.json))
 
 | Query | Winning Plan | `nReturned` | `totalKeysExamined` | `totalDocsExamined` | `executionTimeMillis` (Run 1 / Run 2) |
 |---|---|---:|---:|---:|---:|
@@ -92,7 +92,7 @@ An earlier audit mistakenly ran `explain` on `{ count: "products", query: {} }` 
 
 ## 4. Methodology & Validity Rules
 
-- **Workloads ([perf/k6/](file:///D:/WebDevelopment/Projects/E-Commerce/perf/k6/)):**
+- **Workloads ([perf/k6/](perf/k6/)):**
   - `listing`: `GET /api/product/list?page=P&limit=10` — 80% pages `1–20`, 20% pages `1–1000`.
   - `detail`: `GET /api/product/:id` — 80% `hotIds` (2,000 IDs, 20%), 20% `coldIds` (8,000 IDs, 80%).
   - `mixed-0.1`: 99.9% reads (50/50 skewed listing + detail), 0.1% `PUT /api/product/:id` admin updates.
@@ -104,7 +104,7 @@ An earlier audit mistakenly ran `explain` on `{ count: "products", query: {} }` 
   - Single k6 invocation per run: **30 s warm-up** (excluded from metrics) + **120 s measured** (`constant-arrival-rate`).
   - **3 repeats per cell**, alternating mode order (`r1`: OFF→ON, `r2`: ON→OFF, `r3`: OFF→ON).
   - `CACHE_ENABLED` controls cache reads and fills only; writes **always** invalidate (`DEL product:<id>` + `INCR products:list:version`).
-  - MongoDB `opcounters` collected from a **separate unthrottled probe container** ([opcounters.js](file:///D:/WebDevelopment/Projects/E-Commerce/perf/opcounters.js)).
+  - MongoDB `opcounters` collected from a **separate unthrottled probe container** ([opcounters.js](perf/opcounters.js)).
   - cgroup v2 `/sys/fs/cgroup/cpu.stat` collected at measured-window start and end for all 5 containers including `k6`.
 - **Classification rules:**
   - **`SATURATED`:** `>1%` dropped iterations or `>1%` errors in any repeat → **excluded from latency improvement claims**.
@@ -119,7 +119,7 @@ An earlier audit mistakenly ran `explain` on `{ count: "products", query: {} }` 
 
 ## 5. `listing` Before vs After `estimatedDocumentCount()` (`1b70a26`)
 
-Comparing original `listing` runs ([perf/results/final/](file:///D:/WebDevelopment/Projects/E-Commerce/perf/results/final/), `countDocuments()` = 10,000-doc `COLLSCAN`) against the 18-run re-run ([perf/results/listing-estcount/](file:///D:/WebDevelopment/Projects/E-Commerce/perf/results/listing-estcount/), `estimatedDocumentCount()` = `RECORD_STORE_FAST_COUNT`). Median of 3 runs:
+Comparing original `listing` runs ([perf/results/final/](perf/results/final/), `countDocuments()` = 10,000-doc `COLLSCAN`) against the 18-run re-run ([perf/results/listing-estcount/](perf/results/listing-estcount/), `estimatedDocumentCount()` = `RECORD_STORE_FAST_COUNT`). Median of 3 runs:
 
 | RPS | Cache | Status (Before → After) | Ach RPS (Before → After) | p50 ms (Before → After) | p95 ms (Before → After) | p99 ms (Before → After) | Mongo Cores / Thr % (Before → After) |
 |---:|---|---|---|---|---|---|---|
@@ -138,8 +138,8 @@ Comparing original `listing` runs ([perf/results/final/](file:///D:/WebDevelopme
 
 ## 6. Main Benchmark Matrix (3 Repeats, Median (Min–Max))
 
-- **`listing` rows** are from the **post-`1b70a26`** re-run ([perf/results/listing-estcount/](file:///D:/WebDevelopment/Projects/E-Commerce/perf/results/listing-estcount/)).
-- **`detail`, `mixed-0.1`, `mixed-5` rows** are from [perf/results/final/](file:///D:/WebDevelopment/Projects/E-Commerce/perf/results/final/) (`detail` is unaffected by `1b70a26`; **`mixed-0.1` and `mixed-5` ran pre-`1b70a26` with `countDocuments()`**).
+- **`listing` rows** are from the **post-`1b70a26`** re-run ([perf/results/listing-estcount/](perf/results/listing-estcount/)).
+- **`detail`, `mixed-0.1`, `mixed-5` rows** are from [perf/results/final/](perf/results/final/) (`detail` is unaffected by `1b70a26`; **`mixed-0.1` and `mixed-5` ran pre-`1b70a26` with `countDocuments()`**).
 
 ### 6.1 Throughput, Overall Latency & Hit Ratios
 
@@ -276,7 +276,7 @@ Separate row per mode. Miss latency only records responses with a valid JSON `so
 > [!NOTE]
 > Captured with **1 run per cell** (`15 s` warm + `45 s` measured) **before** commit `1b70a26`. Absolute throughput ceilings below reflect `countDocuments()` (`COLLSCAN` of 10,000 docs) **plus** `skip()` — re-running on `estimatedDocumentCount()` would be required to measure `skip()` overhead in isolation at the new ~242 RPS backend-bound ceiling.
 
-Raw JSON: [perf/results/diag-skip/](file:///D:/WebDevelopment/Projects/E-Commerce/perf/results/diag-skip/).
+Raw JSON: [perf/results/diag-skip/](perf/results/diag-skip/).
 
 | Page Mix | Target RPS | Ach RPS | p50 (ms) | p95 (ms) | p99 (ms) | Drop % | Mongo Cores / Thr | Backend Thr | Mongo `query` | Status |
 |---|---:|---:|---:|---:|---:|---:|---|---:|---:|---|
@@ -298,7 +298,7 @@ Raw JSON: [perf/results/diag-skip/](file:///D:/WebDevelopment/Projects/E-Commerc
    - **200 RPS (both `SATURATED`):** `listHit` collapsed to **8.6%** (`3.6–19.7%`).
    - **Redis memory growth (measured over 2.5 min):** Orphaned `products:vN:<page>:<limit>` keys linger for the 600 s TTL after each `INCR`, driving `redis-perf` peak memory from **16–19 MiB** (read-only) to **39.0 MiB** (`mixed-5` 50 RPS), **65.1 MiB** (100 RPS), and **119.5 MiB** (`115.8–119.7 MiB`, 200 RPS). *(Any steady-state time-to-OOM beyond 2.5 min is an unmeasured extrapolation and is not claimed here.)*
 3. **Redis `INFO stats` diagnostic anomaly:** After `FLUSHALL` with zero writes, `products:list:version` does not exist, so every list read triggers 1 Redis miss + 1 Redis hit, reporting `~46–50%` when app hit ratio is `91–99%`. Once a write creates `products:list:version` (e.g., `mixed-0.1`), version lookups become Redis hits and inflate `INFO stats` above app hit ratio (`87.4%` vs `81.3%`).
-4. **Why low-load `p99` can rise with Redis ON:** Against an unloaded in-memory MongoDB (`listing` 50/100 RPS post-`1b70a26`, `detail` 100 RPS), the ~4–16% cache misses pay Redis `GET` (2× on list) + `SETEX` on top of MongoDB (`listing` 50 miss `p50=10.36 ms` vs OFF `4.43 ms`), nudging `p99` above OFF (`listing` 50: `+14.4%`, `listing` 100: `+13.3%`, `detail` 100: `+15.2%`).
+4. **Why low-load `p99` can rise with Redis ON:** Against an unloaded in-memory MongoDB, `p99` rose slightly with Redis ON (`listing` 50: `+14.4%`, `listing` 100: `+13.3%`, `detail` 100: `+15.2%`). On `listing` 50 RPS, cache misses measured `p50=10.36 ms` vs `4.43 ms` uncached. *Untested hypothesis:* pre-warming populates pages `1–20` and keeps them hot, leaving mostly deep pages (`21–1000`) as misses; as a result, the miss latency and uncached overall latency cover different request mixes.
 5. **Unprofiled backend CPU hypothesis:** At 250–500 RPS, `backend` (`node:20-alpine`, 1.0 CPU cap) becomes the bottleneck even on cache hits (`detail` 500 ON: `0.82c / 34.1%` throttled; `listing` 250 ON: `0.41c / 3.2%` throttled). *Hypothesis (unprofiled — no Node CPU flamegraph was collected):* `JSON.parse(cachedData)` + `res.json(...)` re-serialization, Express middleware, and gzip negotiation/buffering dominate per-request CPU.
 
 ---
