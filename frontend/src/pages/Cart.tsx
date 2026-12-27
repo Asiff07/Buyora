@@ -6,7 +6,7 @@ import React, {
   useRef,
 } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Truck, X } from 'lucide-react';
+import { AlertTriangle, RefreshCw, Truck, X } from 'lucide-react';
 import { useShop, Product } from '../hooks/useShop';
 import CartTotal from '../components/CartTotal';
 import Button from '../components/ui/Button';
@@ -50,10 +50,23 @@ interface CartLineItem {
 
 export default function Cart() {
   const navigate = useNavigate();
-  const { products, cartItems, currency, delivery_fee, updateQuantity, getCartAmount } = useShop();
+  const {
+    cartItems,
+    cartReady,
+    productsLoaded,
+    productsById,
+    missingProductIds,
+    productErrors,
+    fetchProductsByIds,
+    retryProductsByIds,
+    currency,
+    delivery_fee,
+    updateQuantity,
+    getCartAmount,
+  } = useShop();
 
-  const [cartData, setCartData] = useState<CartLineItem[]>([]);
   const [loading, setLoading] = useState(true);
+  const [retrying, setRetrying] = useState(false);
 
   // Coupon local state
   const [couponInput, setCouponInput] = useState('');
@@ -65,23 +78,88 @@ export default function Cart() {
   const liveRef = useRef<HTMLDivElement>(null);
 
   // Derive ordered cart line items from raw cartItems map
-  useEffect(() => {
-    if (products.length > 0) {
-      const lines: CartLineItem[] = [];
-      for (const itemId in cartItems) {
-        for (const size in cartItems[itemId]) {
-          if (cartItems[itemId][size] > 0) {
-            lines.push({ _id: itemId, size, quantity: cartItems[itemId][size] });
-          }
+  const cartData = useMemo(() => {
+    const lines: CartLineItem[] = [];
+    for (const itemId in cartItems) {
+      for (const size in cartItems[itemId]) {
+        if (cartItems[itemId][size] > 0) {
+          lines.push({ _id: itemId, size, quantity: cartItems[itemId][size] });
         }
       }
-      setCartData(lines);
-      setLoading(false);
     }
-  }, [cartItems, products]);
+    return lines;
+  }, [cartItems]);
+
+  const cartIdsKey = useMemo(
+    () => [...new Set(cartData.map((line) => line._id))].sort().join(','),
+    [cartData],
+  );
+
+  // Hydrate any cart product IDs missing from the initial product list.
+  // Keyed on cartIdsKey (not productErrors) so temporary failures do not loop.
+  useEffect(() => {
+    if (!productsLoaded || !cartReady) {
+      setLoading(true);
+      return;
+    }
+
+    const ids = cartIdsKey ? cartIdsKey.split(',') : [];
+    const missingIds = ids.filter((id) => !productsById[id] && !missingProductIds[id]);
+    if (missingIds.length === 0) {
+      setLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setLoading(true);
+    fetchProductsByIds(missingIds).finally(() => {
+      if (!cancelled) setLoading(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cartIdsKey, productsLoaded, cartReady, fetchProductsByIds]);
+
+  const uniqueCartIds = useMemo(
+    () => (cartIdsKey ? cartIdsKey.split(',') : []),
+    [cartIdsKey],
+  );
+  const notFoundIds = useMemo(
+    () => uniqueCartIds.filter((id) => !productsById[id] && Boolean(missingProductIds[id])),
+    [uniqueCartIds, productsById, missingProductIds],
+  );
+  const temporaryErrorIds = useMemo(
+    () =>
+      uniqueCartIds.filter(
+        (id) => !productsById[id] && !missingProductIds[id] && Boolean(productErrors[id]),
+      ),
+    [uniqueCartIds, productsById, missingProductIds, productErrors],
+  );
+  const hasTemporaryError = temporaryErrorIds.length > 0;
+  const hasNotFoundItem = notFoundIds.length > 0;
+  const hasIncompleteItems =
+    !productsLoaded ||
+    !cartReady ||
+    hasTemporaryError ||
+    hasNotFoundItem ||
+    uniqueCartIds.some((id) => !productsById[id]);
+  const isCartEmpty = cartData.length === 0;
+  const canCheckout = !isCartEmpty && !hasIncompleteItems;
+
+  const handleRetryMissing = useCallback(async () => {
+    if (temporaryErrorIds.length === 0) return;
+    setRetrying(true);
+    try {
+      await retryProductsByIds(temporaryErrorIds);
+    } finally {
+      setRetrying(false);
+    }
+  }, [retryProductsByIds, temporaryErrorIds]);
 
   // Memoised subtotal so order summary updates without re-renders in siblings
-  const subtotal = useMemo(() => getCartAmount(), [cartItems, products]);
+  const subtotal = useMemo(() => getCartAmount(), [getCartAmount]);
   const grandTotal = useMemo(() => {
     const shipping = subtotal === 0 ? 0 : delivery_fee;
     return subtotal + shipping - couponDiscount;
@@ -199,8 +277,91 @@ export default function Cart() {
         {/* ─ Left: Cart Item List ─────────────────────────────────── */}
         <section className="md:col-span-7 flex flex-col gap-4" aria-label="Cart Items">
           {cartData.map((lineItem) => {
-            const productData = products.find((p: Product) => p._id === lineItem._id);
-            if (!productData) return null;
+            const productData = productsById[lineItem._id];
+            const isNotFound = !productData && Boolean(missingProductIds[lineItem._id]);
+            const errorMsg = !productData && !isNotFound ? productErrors[lineItem._id] : undefined;
+
+            if (!productData) {
+              if (isNotFound) {
+                return (
+                  <Card
+                    key={`${lineItem._id}-${lineItem.size}`}
+                    padding="sm"
+                    role="alert"
+                    className="flex items-start justify-between gap-4 border border-red-300 bg-red-50/60"
+                  >
+                    <div className="flex items-start gap-3 min-w-0">
+                      <AlertTriangle className="h-5 w-5 text-red-600 shrink-0 mt-0.5 stroke-[1.5]" aria-hidden="true" />
+                      <div className="flex flex-col gap-1 min-w-0">
+                        <p className="font-sans text-xs font-semibold uppercase tracking-wider text-base-ink">
+                          Product No Longer Available
+                        </p>
+                        <p className="font-sans text-xs text-muted-ink">
+                          This item is no longer in our catalog. Remove it to continue to checkout.
+                        </p>
+                        <div className="flex items-center gap-2 mt-1">
+                          <Badge variant="neutral">{lineItem.size}</Badge>
+                          <span className="font-mono text-[10px] text-muted-ink">Qty: {lineItem.quantity}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={() => handleRemove(lineItem._id, lineItem.size, 'Unavailable product')}
+                      aria-label={`Remove unavailable product (size ${lineItem.size}) from cart`}
+                      className="shrink-0 text-red-700 border-red-300 hover:bg-red-100"
+                    >
+                      Remove
+                    </Button>
+                  </Card>
+                );
+              }
+
+              return (
+                <Card
+                  key={`${lineItem._id}-${lineItem.size}`}
+                  padding="sm"
+                  role="alert"
+                  className="flex items-start justify-between gap-4 border border-amber-300 bg-amber-50/60"
+                >
+                  <div className="flex items-start gap-3 min-w-0">
+                    <AlertTriangle className="h-5 w-5 text-amber-700 shrink-0 mt-0.5 stroke-[1.5]" aria-hidden="true" />
+                    <div className="flex flex-col gap-1 min-w-0">
+                      <p className="font-sans text-xs font-semibold uppercase tracking-wider text-base-ink">
+                        Could Not Load Item
+                      </p>
+                      <p className="font-sans text-xs text-muted-ink">
+                        {errorMsg || 'Unable to load this item right now. Please retry.'}
+                      </p>
+                      <div className="flex items-center gap-2 mt-1">
+                        <Badge variant="neutral">{lineItem.size}</Badge>
+                        <span className="font-mono text-[10px] text-muted-ink">Qty: {lineItem.quantity}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={handleRetryMissing}
+                      disabled={retrying}
+                      leftIcon={<RefreshCw className={`h-3 w-3 ${retrying ? 'animate-spin' : ''}`} />}
+                    >
+                      {retrying ? 'Retrying…' : 'Retry'}
+                    </Button>
+                    <button
+                      type="button"
+                      onClick={() => handleRemove(lineItem._id, lineItem.size, 'Unavailable item')}
+                      aria-label={`Remove item (size ${lineItem.size}) from cart`}
+                      className="shrink-0 p-1.5 text-muted-ink hover:text-red-600 hover:bg-red-50 rounded transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focal-accent"
+                    >
+                      <X className="h-3.5 w-3.5 stroke-[1.8]" />
+                    </button>
+                  </div>
+                </Card>
+              );
+            }
 
             const itemSubtotal = productData.price * lineItem.quantity;
 
@@ -288,8 +449,35 @@ export default function Cart() {
         >
           <Card padding="md" className="flex flex-col gap-6 border border-base-ink/10">
 
-            {/* Totals */}
-            <CartTotal couponDiscount={couponDiscount} />
+            {/* Totals — hidden while any cart item is unresolved so a partial total is never shown */}
+            {hasIncompleteItems ? (
+              <div role="alert" className="flex flex-col gap-3 rounded-sm border border-amber-300 bg-amber-50/60 p-4">
+                <p className="font-sans text-xs font-semibold uppercase tracking-wider text-base-ink">
+                  {hasTemporaryError ? 'Total Unavailable' : 'Action Required'}
+                </p>
+                <p className="font-sans text-xs text-muted-ink leading-relaxed">
+                  {hasTemporaryError
+                    ? 'Some items in your cart could not be loaded. Retry to verify the full total before checking out.'
+                    : hasNotFoundItem
+                    ? 'One or more items are no longer available. Remove them to view your updated total and check out.'
+                    : 'Loading all cart items before calculating your total.'}
+                </p>
+                {hasTemporaryError && (
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={handleRetryMissing}
+                    disabled={retrying}
+                    leftIcon={<RefreshCw className={`h-3 w-3 ${retrying ? 'animate-spin' : ''}`} />}
+                    className="self-start"
+                  >
+                    {retrying ? 'Retrying…' : 'Retry'}
+                  </Button>
+                )}
+              </div>
+            ) : (
+              <CartTotal couponDiscount={couponDiscount} />
+            )}
 
             {/* Divider */}
             <hr className="border-base-ink/10" />
@@ -306,7 +494,8 @@ export default function Cart() {
                   onChange={(e) => setCouponInput(e.target.value)}
                   placeholder="e.g. SAVE10"
                   hasError={couponStatus === 'invalid'}
-                  onKeyDown={(e) => e.key === 'Enter' && handleApplyCoupon()}
+                  disabled={hasIncompleteItems}
+                  onKeyDown={(e) => e.key === 'Enter' && !hasIncompleteItems && handleApplyCoupon()}
                   aria-label="Enter coupon code"
                   className="flex-1 text-xs"
                 />
@@ -314,7 +503,7 @@ export default function Cart() {
                   variant="secondary"
                   size="sm"
                   onClick={handleApplyCoupon}
-                  disabled={!couponInput.trim()}
+                  disabled={!couponInput.trim() || hasIncompleteItems}
                   className="shrink-0"
                 >
                   Apply
@@ -352,7 +541,8 @@ export default function Cart() {
               <Button
                 variant="primary"
                 size="lg"
-                onClick={() => navigate('/place-order')}
+                disabled={!canCheckout}
+                onClick={() => canCheckout && navigate('/place-order')}
                 className="w-full font-semibold"
                 aria-label="Proceed to checkout"
               >
@@ -372,12 +562,17 @@ export default function Cart() {
           <span className="font-sans text-[9px] font-bold uppercase tracking-widest text-muted-ink">
             Total
           </span>
-          <PriceDisplay price={grandTotal} size="md" />
+          {hasIncompleteItems ? (
+            <span className="font-mono text-sm font-semibold text-muted-ink">Unavailable</span>
+          ) : (
+            <PriceDisplay price={grandTotal} size="md" />
+          )}
         </div>
         <Button
           variant="primary"
           size="sm"
-          onClick={() => navigate('/place-order')}
+          disabled={!canCheckout}
+          onClick={() => canCheckout && navigate('/place-order')}
           className="font-semibold px-6 rounded-sm text-[10px] tracking-widest"
           aria-label="Go to checkout"
         >

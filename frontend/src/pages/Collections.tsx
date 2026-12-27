@@ -356,8 +356,6 @@ export default function Collections() {
                     images={item.image}
                     name={item.name}
                     price={item.price}
-                    rating={4.4}
-                    reviewsCount={72}
                   />
                 </Link>
               ))}
